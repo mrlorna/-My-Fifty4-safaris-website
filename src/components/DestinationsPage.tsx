@@ -50,7 +50,8 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
       countryKey: 'uganda',
       countryName: 'Uganda',
       tripType: 'Private Tour',
-      image: '/src/assets/images/gorilla_bwindi_silverback_1792866690807.jpg'
+      image: '/assets/aistudio/UgandaKPF_8920_bewerkt-Kim-Paffen_4ef9734a.jpg',
+      objectPosition: 'object-[center_80%]'
     },
     {
       id: 'serengeti-mara-migration',
@@ -62,7 +63,8 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
       countryKey: 'tanzania',
       countryName: 'Tanzania',
       tripType: 'Private Tour',
-      image: '/src/assets/images/serengeti_great_migration_1792866692098.jpg'
+      image: '/assets/aistudio/9a2d2407dc4d91c97dc4b811f89834d8_1026e28f.jpg',
+      objectPosition: 'object-[center_65%]'
     },
     {
       id: 'queen-elizabeth-wildlife',
@@ -98,7 +100,8 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
       countryKey: 'kenya',
       countryName: 'Kenya',
       tripType: 'Private Tour',
-      image: '/src/assets/images/queen_elizabeth_savannah_lions_1792866692167.jpg'
+      image: '/assets/aistudio/82989eb333f5ba23e4fb026527b2cbe7_12656682.jpg',
+      objectPosition: 'object-[center_18%]'
     },
     {
       id: 'murchison-nile-falls',
@@ -203,9 +206,9 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
     },
     tanzania: {
       title: 'Tanzania',
-      image: '/src/assets/images/serengeti_great_migration_1792866692098.jpg',
-      alt: 'Tanzania Serengeti plains and Great Migration herds',
-      objectPosition: 'object-center'
+      image: '/assets/aistudio/9a2d2407dc4d91c97dc4b811f89834d8_1026e28f.jpg',
+      alt: 'Safari 4x4 jeep surrounded by migrating zebras and wildebeest in Tanzania',
+      objectPosition: 'object-[center_68%]'
     },
     rwanda: {
       title: 'Rwanda',
@@ -401,7 +404,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
                     <img
                       src={pkg.image}
                       alt={pkg.title}
-                      className="w-full h-full object-cover filter brightness-105 contrast-105 saturate-115 group-hover:scale-105 transition-transform duration-700"
+                      className={`w-full h-full object-cover ${('objectPosition' in pkg && pkg.objectPosition) || 'object-center'} filter brightness-105 contrast-105 saturate-115 group-hover:scale-105 transition-transform duration-700`}
                     />
 
                     {/* Best Seller Stamp */}
