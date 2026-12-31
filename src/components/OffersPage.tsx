@@ -70,7 +70,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
       isNewTrip: false,
       region: 'Uganda',
       tripType: 'Private Tour',
-      image: '/src/assets/images/gorilla_bwindi_silverback_1792866690807.jpg',
+      image: '/assets/aistudio/Carson_-_adult_female_with_infant_77cb8f71.jpg',
       overview: 'An unforgettable 10-day expedition through Uganda’s premier wildlife sanctuaries. Track endangered mountain gorillas deep in Bwindi Impenetrable Forest, cruise the Kazinga Channel among elephants and hippo pods, and trek wild chimpanzees in Kibale Forest.',
       highlights: [
         'Guaranteed $800 UWA mountain gorilla tracking permit in Bwindi',
@@ -340,7 +340,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
         rating: 5,
         highlight: 'Silverback Encounter in Bwindi',
         text: 'Gorilla tracking in Bwindi Impenetrable Forest was beyond words. Standing just meters from the Nkuringo silverback and his family is an emotional memory that will stay with us forever. Kazinga Channel boat safari and Kibale chimps were equally seamless.',
-        photo: '/src/assets/images/gorilla_bwindi_silverback_1792866690807.jpg'
+        photo: '/assets/aistudio/Carson_-_adult_female_with_infant_77cb8f71.jpg'
       },
       {
         name: 'Dr. David Evans',
