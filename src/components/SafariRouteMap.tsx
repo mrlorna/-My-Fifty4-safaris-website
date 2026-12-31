@@ -8,7 +8,6 @@ import {
   RotateCcw,
   MapPin,
   Calendar,
-  Sparkles,
   Maximize2,
   Minimize2,
   ChevronRight,
@@ -70,12 +69,7 @@ const DESTINATION_COORDS: Record<string, { x: number; y: number; region: string;
   volcanoes: { x: 165, y: 315, region: 'Rwanda', altitude: '2,400m', icon: '🦍' },
   nyungwe: { x: 160, y: 360, region: 'Rwanda', altitude: '2,000m', icon: '🌿' },
   'lake kivu': { x: 155, y: 335, region: 'Rwanda', altitude: '1,460m', icon: '⛵' },
-  akagera: { x: 210, y: 330, region: 'Rwanda', altitude: '1,300m', icon: '🦏' },
-
-  // Zambia / Southern Africa circuit
-  lusaka: { x: 280, y: 470, region: 'Zambia', altitude: '1,280m', icon: '✈️' },
-  'south luangwa': { x: 370, y: 450, region: 'Zambia', altitude: '600m', icon: '🐆' },
-  'victoria falls': { x: 210, y: 490, region: 'Zambia', altitude: '915m', icon: '🌊' }
+  akagera: { x: 210, y: 330, region: 'Rwanda', altitude: '1,300m', icon: '🦏' }
 };
 
 export const SafariRouteMap: React.FC<SafariRouteMapProps> = ({ tour, onSelectDay }) => {
@@ -157,7 +151,7 @@ export const SafariRouteMap: React.FC<SafariRouteMapProps> = ({ tour, onSelectDa
   return (
     <div className="bg-white rounded-2xl border border-neutral-200/90 shadow-sm overflow-hidden flex flex-col">
       {/* Top Header Bar with Scrubber and Controls */}
-      <div className="bg-[#FAF7EE] px-5 sm:px-6 py-4 border-b border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-[#EDF5F0] px-5 sm:px-6 py-4 border-b border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-[#16422b] text-white flex items-center justify-center shrink-0 shadow-xs">
             <Compass className="w-4 h-4 text-amber-300" />
@@ -218,7 +212,7 @@ export const SafariRouteMap: React.FC<SafariRouteMapProps> = ({ tour, onSelectDa
       </div>
 
       {/* Day Scrubber Pills Bar */}
-      <div className="bg-[#F4F1E6] px-4 sm:px-6 py-2 border-b border-neutral-200/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+      <div className="bg-[#E3EFE7] px-4 sm:px-6 py-2 border-b border-neutral-200/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
         <button
           type="button"
           onClick={() => {
@@ -548,7 +542,7 @@ export const SafariRouteMap: React.FC<SafariRouteMapProps> = ({ tour, onSelectDa
       </div>
 
       {/* Footer Info Strip */}
-      <div className="bg-[#FAF7EE] px-5 sm:px-6 py-3 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-neutral-600 gap-2">
+      <div className="bg-[#EDF5F0] px-5 sm:px-6 py-3 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-neutral-600 gap-2">
         <span className="flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4 text-emerald-700" />
           <span>Full GPS Waypoints & Ranger Tracking · Direct UWA/RDB Verified Coordinates</span>

@@ -234,7 +234,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   className="w-full p-4 sm:p-5 flex items-center justify-between text-left cursor-pointer hover:bg-neutral-50/60 transition-colors gap-3"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#FAF7EE] border border-neutral-300 flex items-center justify-center font-bold text-xs text-[#16422b] shrink-0">
+                    <span className="w-8 h-8 rounded-lg bg-[#EDF5F0] border border-neutral-300 flex items-center justify-center font-bold text-xs text-[#16422b] shrink-0">
                       {d.day}
                     </span>
                     <div>
@@ -256,7 +256,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
                 {/* Body */}
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 border-t border-neutral-100 text-xs sm:text-sm text-neutral-600 leading-relaxed bg-[#FAF7EE]/20">
+                  <div className="px-5 pb-5 pt-1 border-t border-neutral-100 text-xs sm:text-sm text-neutral-600 leading-relaxed bg-[#EDF5F0]/20">
                     <p className="pt-2">{d.description}</p>
                   </div>
                 )}
@@ -277,7 +277,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
         <ul className="space-y-3 text-xs sm:text-sm text-neutral-700">
           {PACKING_ITEMS.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-3 bg-[#FAF7EE]/50 p-3.5 rounded-lg border border-neutral-200/70">
+            <li key={idx} className="flex items-start gap-3 bg-[#EDF5F0]/50 p-3.5 rounded-lg border border-neutral-200/70">
               <CheckCircle2 className="w-4 h-4 text-[#16422b] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-neutral-900 font-bold">{item.title}:</strong>{' '}
@@ -289,7 +289,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
       </div>
 
       {/* 6. WHAT OUR TRAVELERS SAY (Reviews) + Book Button #3 */}
-      <div className="py-12 sm:py-16 bg-[#FAF7EE] border-t border-neutral-200">
+      <div className="py-12 sm:py-16 bg-[#EDF5F0] border-t border-neutral-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-8">
           <div className="text-center mb-8">
             <h2 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#151713] mb-1">

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { X, Check, ArrowRight, ArrowLeft, Calendar, Users, DollarSign, Heart, ShieldCheck, Sparkles, Send } from 'lucide-react';
+import { X, Check, ArrowRight, ArrowLeft, Calendar, Users, DollarSign, Heart, ShieldCheck, Send } from 'lucide-react';
 import { SafariEnquiry } from '../types';
-import { saveEnquiry } from '../services/enquiryStorage';
+import { submitEnquiryToBackend } from '../services/enquiryStorage';
+import { CountryFlag } from './CountryFlag';
 
 interface TailorYourTripModalProps {
   isOpen: boolean;
@@ -88,13 +89,13 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
     setCurrentStep(prev => Math.max(prev - 1, 1));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
     setIsSubmitting(true);
 
     try {
-      const created = saveEnquiry({
+      const { enquiry: created } = await submitEnquiryToBackend({
         destinations,
         departureDate,
         returnDate: returnDate || 'To be determined',
@@ -109,14 +110,14 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
         email,
         phone,
         country,
-        tourTitle: preselectedTourTitle || 'Custom Tailor-Made Itinerary',
+        tourTitle: preselectedTourTitle || 'Custom Safari Itinerary',
         additionalRequests
       });
 
       setIsSubmitting(false);
       setSubmittedEnquiry(created);
       onSuccess(created);
-    } catch (err) {
+    } catch {
       setIsSubmitting(false);
       setErrorMessage('Failed to save your inquiry. Please try again or message our WhatsApp support team.');
     }
@@ -130,7 +131,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="relative bg-[#FAF7F2] text-[#151713] rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl border border-neutral-200 my-8">
+      <div className="relative bg-[#EDF5F0] text-[#151713] rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl border border-neutral-200 my-8">
         {/* Header Bar with Prominent Back Button */}
         <div className="bg-[#151713] text-white px-6 py-5 flex items-center justify-between border-b border-neutral-800">
           <div>
@@ -138,7 +139,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
               Fifty4 Safaris Bespoke Concierge
             </span>
             <h2 className="font-serif-luxury text-xl sm:text-2xl font-bold text-white">
-              Tailor Your African Journey
+              Customise Your African Journey
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -274,7 +275,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                     { name: 'Tanzania', subtitle: 'Serengeti & Crater', flag: '🇹🇿' },
                     { name: 'Rwanda', subtitle: 'Virunga Volcanoes', flag: '🇷🇼' },
                     { name: 'Zanzibar & Coast', subtitle: 'Beaches & Stone Town', flag: '🏝️' },
-                    { name: 'Zambia', subtitle: 'South Luangwa & Falls', flag: '🇿🇲' }
+                    { name: 'Nepal', subtitle: 'Kathmandu & Khopra Dada', flag: '🇳🇵' }
                   ].map((item) => {
                     const isSelected = destinations.includes(item.name);
                     return (
@@ -284,12 +285,12 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                         onClick={() => selectDestination(item.name)}
                         className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#FAF7EE] border-[#16422b] shadow-md ring-2 ring-[#16422b]/30'
+                            ? 'bg-[#EDF5F0] border-[#16422b] shadow-md ring-2 ring-[#16422b]/30'
                             : 'bg-white border-neutral-200 hover:border-neutral-300'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-2xl">{item.flag}</span>
+                          <CountryFlag code={item.name} label={item.name} className="w-7 h-5" />
                           <div
                             className={`w-4 h-4 rounded-full flex items-center justify-center border text-[10px] ${
                               isSelected
@@ -308,7 +309,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                 </div>
 
                 {/* Places description in the chosen country */}
-                <div className="bg-[#FAF7EE]/60 p-4 rounded-xl border border-neutral-200 space-y-2">
+                <div className="bg-[#EDF5F0]/60 p-4 rounded-xl border border-neutral-200 space-y-2">
                   <label className="block text-xs font-bold uppercase tracking-wider text-neutral-800">
                     Places you want to visit in {destinations[0] || 'your chosen country'}:
                   </label>
@@ -373,7 +374,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                         onClick={() => setDateFlexibility(flex)}
                         className={`py-2 px-3 text-xs font-medium rounded-md border text-center transition-all cursor-pointer ${
                           dateFlexibility === flex
-                            ? 'bg-[#151713] text-[#FAF7F2] border-[#151713]'
+                            ? 'bg-[#151713] text-[#EDF5F0] border-[#151713]'
                             : 'bg-white text-neutral-700 border-neutral-200 hover:border-neutral-300'
                         }`}
                       >
@@ -490,7 +491,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                       onClick={() => setAccommodationStyle(item.tier)}
                       className={`w-full p-4 rounded-xl border text-left transition-all cursor-pointer ${
                         accommodationStyle === item.tier
-                          ? 'bg-[#FAF7EE] border-[#16422b] shadow-xs ring-2 ring-[#16422b]/20'
+                          ? 'bg-[#EDF5F0] border-[#16422b] shadow-xs ring-2 ring-[#16422b]/20'
                           : 'bg-white border-neutral-200 hover:border-neutral-300'
                       }`}
                     >
@@ -542,8 +543,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                     'Hot Air Balloon Safari',
                     'Prehistoric Shoebill Stork',
                     'Cultural Batwa & Maasai Encounters',
-                    'Zanzibar Beach & Spice Coast',
-                    'Victoria Falls Adventure'
+                    'Zanzibar Beach & Spice Coast'
                   ].map((interest) => {
                     const isSelected = wildlifeInterests.includes(interest);
                     return (
@@ -649,7 +649,7 @@ export const TailorYourTripModal: React.FC<TailorYourTripModalProps> = ({
                 </div>
 
                 {/* Summary Box */}
-                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-neutral-200 text-xs space-y-1">
+                <div className="bg-[#EDF5F0] p-4 rounded-xl border border-neutral-200 text-xs space-y-1">
                   <div className="flex justify-between">
                     <span className="text-neutral-500">Selected Destinations:</span>
                     <span className="font-semibold text-neutral-800">{destinations.join(', ')}</span>

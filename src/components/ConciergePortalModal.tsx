@@ -100,7 +100,7 @@ export const ConciergePortalModal: React.FC<ConciergePortalModalProps> = ({
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="p-4 bg-[#FAF7F2] border-b border-neutral-200 flex flex-wrap items-center justify-between gap-4 shrink-0">
+        <div className="p-4 bg-[#EDF5F0] border-b border-neutral-200 flex flex-wrap items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-neutral-600 uppercase tracking-wider">Status:</span>
             {(['All', 'New', 'Contacted', 'Proposal Sent', 'Confirmed', 'Archived'] as const).map((s) => (
@@ -201,7 +201,7 @@ export const ConciergePortalModal: React.FC<ConciergePortalModalProps> = ({
                 {/* Header Profile */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-neutral-200 gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold bg-[#FAF7F2] px-2 py-1 rounded border border-neutral-200 text-neutral-700">
+                    <span className="text-xs font-mono font-bold bg-[#EDF5F0] px-2 py-1 rounded border border-neutral-200 text-neutral-700">
                       {selectedEnquiry.referenceCode}
                     </span>
                     <h3 className="font-serif-luxury text-2xl font-bold text-[#151713] mt-2">
@@ -220,7 +220,7 @@ export const ConciergePortalModal: React.FC<ConciergePortalModalProps> = ({
                     <select
                       value={selectedEnquiry.status}
                       onChange={(e) => handleStatusChange(e.target.value as any)}
-                      className="text-xs font-bold bg-[#FAF7F2] border border-neutral-300 rounded px-3 py-1.5 text-neutral-800 cursor-pointer"
+                      className="text-xs font-bold bg-[#EDF5F0] border border-neutral-300 rounded px-3 py-1.5 text-neutral-800 cursor-pointer"
                     >
                       <option value="New">New</option>
                       <option value="Contacted">Contacted</option>
@@ -233,13 +233,13 @@ export const ConciergePortalModal: React.FC<ConciergePortalModalProps> = ({
 
                 {/* Contact Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3 bg-[#FAF7F2] rounded-lg border border-neutral-200">
+                  <div className="p-3 bg-[#EDF5F0] rounded-lg border border-neutral-200">
                     <span className="text-neutral-500 block mb-1">Email Address:</span>
                     <a href={`mailto:${selectedEnquiry.email}`} className="font-bold text-[#16422b] hover:underline">
                       {selectedEnquiry.email}
                     </a>
                   </div>
-                  <div className="p-3 bg-[#FAF7F2] rounded-lg border border-neutral-200">
+                  <div className="p-3 bg-[#EDF5F0] rounded-lg border border-neutral-200">
                     <span className="text-neutral-500 block mb-1">Phone / WhatsApp:</span>
                     <a
                       href={`https://wa.me/${selectedEnquiry.phone.replace(/[^0-9]/g, '')}`}
@@ -308,7 +308,7 @@ export const ConciergePortalModal: React.FC<ConciergePortalModalProps> = ({
                     value={editingNotes}
                     onChange={(e) => setEditingNotes(e.target.value)}
                     placeholder="e.g. Quoted 8-day Gorillas & Savannah. Called client on WhatsApp. UWA permits reserved."
-                    className="w-full bg-[#FAF7F2] border border-neutral-300 rounded p-2 text-xs text-neutral-800 mb-2"
+                    className="w-full bg-[#EDF5F0] border border-neutral-300 rounded p-2 text-xs text-neutral-800 mb-2"
                   />
                   <button
                     onClick={handleSaveNotes}

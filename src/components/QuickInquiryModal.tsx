@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { TourPackage } from '../data/toursData';
 import { SafariEnquiry } from '../types';
-import { saveEnquiry } from '../services/enquiryStorage';
-import { X, Check, Calendar, Users, Send, ShieldCheck } from 'lucide-react';
+import { submitEnquiryToBackend } from '../services/enquiryStorage';
+import { X, Check, Calendar, Users, Send, ShieldCheck, MessageCircle } from 'lucide-react';
 
 interface QuickInquiryModalProps {
   tour: TourPackage | null;
@@ -28,13 +28,13 @@ export const QuickInquiryModal: React.FC<QuickInquiryModalProps> = ({
 
   if (!isOpen || !tour) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim()) return;
 
     setIsSubmitting(true);
     try {
-      const saved = saveEnquiry({
+      const { enquiry: saved } = await submitEnquiryToBackend({
         destinations: tour.destinations,
         departureDate: departureDate || 'Dates flexible',
         returnDate: 'Calculated from itinerary',
@@ -69,7 +69,7 @@ export const QuickInquiryModal: React.FC<QuickInquiryModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="relative bg-[#FAF7F2] text-[#151713] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-neutral-200 my-8">
+      <div className="relative bg-[#EDF5F0] text-[#151713] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-neutral-200 my-8">
         {/* Header */}
         <div className="bg-[#151713] text-white px-6 py-4 flex items-center justify-between border-b border-neutral-800">
           <div>
@@ -99,7 +99,16 @@ export const QuickInquiryModal: React.FC<QuickInquiryModalProps> = ({
             <p className="text-xs text-neutral-600 max-w-sm mx-auto leading-relaxed">
               We have reserved a provisional file under reference <strong className="font-mono text-black">{confirmedRef}</strong>. A Fifty4 safari specialist will verify gorilla permit quotas and email your quotation.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={`https://wa.me/256764544719?text=${encodeURIComponent(`Hello Fifty4 Safaris, I just inquired about ${tour.title} (Ref: ${confirmedRef}).`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold uppercase tracking-wider rounded inline-flex items-center gap-1.5"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Desk</span>
+              </a>
               <button
                 onClick={handleClose}
                 className="px-6 py-2.5 bg-[#16422b] text-white text-xs font-bold uppercase tracking-wider rounded cursor-pointer"

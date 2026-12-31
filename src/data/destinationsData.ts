@@ -147,37 +147,6 @@ export const DESTINATIONS_DATA: DestinationInfo[] = [
     featuredToursCount: 2
   },
   {
-    id: 'zambia',
-    name: 'Zambia',
-    tagline: 'Raw Wilderness & The Pioneer of Walking Safaris',
-    summary:
-      'Authentic, remote, and uncrowded. Walk through legendary South Luangwa with master guides and stand before the awe-inspiring Victoria Falls.',
-    description:
-      'For the seasoned safari connoisseur, Zambia offers an unvarnished safari experience. Famous as the home of the walking safari, South Luangwa puts you intimately in touch with the earth, tracking predators without vehicle engines. Further south, the Zambezi River roars over the precipice of Victoria Falls—a mile-wide curtain of thunderous water.',
-    coverImage: '/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg',
-    bestTimeToVisit: 'May to October (dry season) is ideal for South Luangwa game viewing. March to May is best to see Victoria Falls in full peak flow.',
-    wildlifeHighlights: [
-      'Dense leopard populations in South Luangwa',
-      'Endangered African Wild Dogs (Painted Wolves)',
-      'Thornicroft’s Giraffes and Cookson’s Wildebeests',
-      'Massive hippo pods in oxbow lagoons',
-      'White Rhinos in Mosi-oa-Tunya'
-    ],
-    nationalParks: [
-      'South Luangwa National Park',
-      'Lower Zambezi National Park',
-      'Kafue National Park',
-      'Mosi-oa-Tunya National Park (Victoria Falls)'
-    ],
-    entryRequirements: 'Zambia e-Visa or visa on arrival ($50). KAZA Uni-Visa ($50) covers both Zambia and Zimbabwe for Victoria Falls crossings.',
-    travelTips: [
-      'Zambian walking safari guides undergo some of the strictest certification exams in Africa.',
-      'Take a scenic helicopter flight ("Flight of Angels") over Victoria Falls to appreciate its sheer scale.'
-    ],
-    isLaunchDestination: true,
-    featuredToursCount: 1
-  },
-  {
     id: 'zanzibar',
     name: 'Zanzibar & Coast',
     tagline: 'Turquoise Waters, Spice Groves & Swahili Architecture',
@@ -203,6 +172,37 @@ export const DESTINATIONS_DATA: DestinationInfo[] = [
     travelTips: [
       'Fly directly from Serengeti or Entebbe into Zanzibar (ZNZ) without lengthy road transits.',
       'Dress modestly with shoulders and knees covered when wandering through historic Stone Town.'
+    ],
+    isLaunchDestination: true,
+    featuredToursCount: 2
+  },
+  {
+    id: 'nepal',
+    name: 'Nepal',
+    tagline: 'Kathmandu Heritage, Cultural Exchange & Himalayan Ridges',
+    summary:
+      'Step above the clouds in the Annapurna foothills on the Khopra Dada trek (3,660 m), wander sacred temples in Kathmandu, and share heartfelt cultural exchange with Nepali communities.',
+    description:
+      'Nepal invites travelers into a world where snow-capped Himalayan peaks tower above misty cloud valleys, sacred bells echo across ancient courtyards, and every village welcome feels like family. Journey from the spiritual heart of Kathmandu and meeting saffron-robed Sadhus, along dramatic mountain 4x4 roads, up to the breathtaking 3,660-meter summit sign of Khopra Dada in Myagdi—paired with lakeside temples in Pokhara and joyful evening cultural exchanges in traditional Nepali dress.',
+    coverImage: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.52__1__b25b97ac.jpeg',
+    bestTimeToVisit: 'October to December (crystal-clear Himalayan skies and festival season) & March to May (blooming rhododendron forests and warm ridge trails).',
+    wildlifeHighlights: [
+      'Panoramic Annapurna & Dhaulagiri Himalayan mountain views',
+      'Dawn seas of clouds from high mountain ridges',
+      'Rhododendron cloud forests & terraced hillside villages',
+      'Authentic cultural exchange with Gurung & Magar mountain communities'
+    ],
+    nationalParks: [
+      'Annapurna Conservation Area (Khopra Dada Trek)',
+      'Kathmandu Valley Sacred Temple Heritage Sites',
+      'Pokhara Valley & Pumdikot Shiva Hilltop',
+      'Myagdi Mountain Ridge Trails'
+    ],
+    entryRequirements: 'Nepal Tourist Visa on arrival at Tribhuvan International Airport, Kathmandu ($30 for 15 days, $50 for 30 days) or pre-applied online.',
+    travelTips: [
+      'Pack warm layered clothing, insulated jacket, beanie, and sturdy hiking boots—mornings at Khopra Dada (3,660 m) are crisp even in sunny seasons.',
+      'Ascend gradually, stay hydrated, and allow a day in Kathmandu to soak in local customs before heading onto mountain trails.',
+      'Ask politely before photographing temple worshippers or Sadhus and carry modest attire for sacred sites.'
     ],
     isLaunchDestination: true,
     featuredToursCount: 2

@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Share2,
   CheckCircle,
-  Sparkles,
   Phone,
   Compass,
   ShieldCheck,
@@ -92,21 +91,21 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
       ]
     },
     {
-      title: 'Rwanda, Zambia & Zanzibar Extensions',
-      subtitle: 'Volcanic Calderas, Walking Safaris & Spice Shores',
+      title: 'Rwanda & Zanzibar Extensions',
+      subtitle: 'Volcanic Calderas, Rainforest Canopies & Spice Shores',
       badge: 'Bespoke Circuits',
       cover: '/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg',
       contentTitle: 'Handcrafted Safari Combinations',
-      body: 'Elevate your journey with our seamless multi-country combinations. Helicopter directly to Rwanda’s ultra-luxury Singita and One&Only volcanic sanctuaries, track leopards on foot in Zambia’s South Luangwa, or decompress on the turquoise white-sand beaches of Zanzibar.',
+      body: 'Elevate your journey with our seamless multi-country combinations. Helicopter directly to Rwanda’s ultra-luxury volcanic sanctuaries, cross Nyungwe’s suspended canopy walkway, or decompress on the turquoise white-sand beaches of Zanzibar.',
       stats: [
         { label: 'Direct Flight Time', value: '1.5 Hours' },
         { label: 'Zanzibar Reefs', value: 'UNESCO Zone' },
-        { label: 'Walking Guides', value: 'Level 3 Pro' },
+        { label: 'Canopy Walkway', value: '70m High' },
         { label: 'Beach Villas', value: '5-Star Ocean' }
       ],
       highlights: [
         'Rwanda Volcanoes National Park golden monkeys & gorilla treks',
-        'South Luangwa walking safaris with legendary Zambian bush scouts',
+        'Nyungwe Forest canopy walkway and chimpanzee tracking',
         'Stone Town private historical spice tours and dhow sunset sailing',
         'Custom air-charter logistics between Entebbe, Nairobi, and Zanzibar'
       ]
@@ -124,16 +123,16 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm animate-fade-in">
       <div className="relative bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Top Header Bar */}
-        <div className="bg-[#16422b] text-white px-6 py-4 flex items-center justify-between border-b border-[#FAF7EE]/20">
+        <div className="bg-[#16422b] text-white px-6 py-4 flex items-center justify-between border-b border-[#EDF5F0]/20">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#FAF7EE] text-[#16422b] flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-full bg-[#EDF5F0] text-[#16422b] flex items-center justify-center font-bold">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
               <h2 className="font-serif-luxury text-lg sm:text-xl font-bold tracking-wide">
                 Fifty4 Safaris · Interactive Brochure
               </h2>
-              <span className="text-[11px] text-[#FAF7EE]/80 uppercase tracking-wider block">
+              <span className="text-[11px] text-[#EDF5F0]/80 uppercase tracking-wider block">
                 Official 2026/2027 Safari Collection
               </span>
             </div>
@@ -142,7 +141,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={handleDownload}
-              className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FAF7EE] hover:bg-white text-[#16422b] text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-xs"
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EDF5F0] hover:bg-white text-[#16422b] text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{downloadSuccess ? 'Downloaded!' : 'Download PDF'}</span>
@@ -159,7 +158,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         </div>
 
         {/* Brochure Tabs Bar */}
-        <div className="bg-[#FAF7EE] px-6 py-2.5 border-b border-neutral-200 flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="bg-[#EDF5F0] px-6 py-2.5 border-b border-neutral-200 flex items-center gap-2 overflow-x-auto scrollbar-none">
           {BROCHURE_SECTIONS.map((sec, idx) => (
             <button
               key={idx}
@@ -187,7 +186,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#FAF7EE] bg-[#16422b]/90 px-2 py-0.5 rounded inline-block mb-1.5">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-[#EDF5F0] bg-[#16422b]/90 px-2 py-0.5 rounded inline-block mb-1.5">
                   {currentSection.badge}
                 </span>
                 <h3 className="font-serif-luxury text-2xl font-bold leading-tight drop-shadow-md">
@@ -216,7 +215,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
               {/* Stats Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-neutral-200">
                 {currentSection.stats.map((st, i) => (
-                  <div key={i} className="text-center p-2 rounded bg-[#FAF7EE]">
+                  <div key={i} className="text-center p-2 rounded bg-[#EDF5F0]">
                     <span className="font-serif-luxury text-lg sm:text-xl font-extrabold text-[#16422b] block">
                       {st.value}
                     </span>
@@ -246,7 +245,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         </div>
 
         {/* Bottom Actions Footer */}
-        <div className="bg-[#FAF7EE] px-6 py-4 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-[#EDF5F0] px-6 py-4 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Navigation Controls */}
           <div className="flex items-center gap-2">
             <button

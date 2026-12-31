@@ -6,13 +6,14 @@ export interface LanguageOption {
   code: Language;
   name: string;
   flag: string;
+  flagCode: string;
   country: string;
 }
 
 export const LANGUAGES: LanguageOption[] = [
-  { code: 'en', name: 'English', flag: '🇬🇧', country: 'Global / UK / US' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷', country: 'France / Canada / DRC' },
-  { code: 'sw', name: 'Kiswahili', flag: '🇹🇿', country: 'East Africa / EAC' }
+  { code: 'en', name: 'English', flag: 'GB', flagCode: 'gb', country: 'Global / UK / US' },
+  { code: 'fr', name: 'Français', flag: 'FR', flagCode: 'fr', country: 'France / Canada / DRC' },
+  { code: 'sw', name: 'Kiswahili', flag: 'TZ', flagCode: 'tz', country: 'East Africa / EAC' }
 ];
 
 interface Translations {
@@ -51,8 +52,8 @@ const TRANSLATIONS: Translations = {
     sw: 'WASILIANA NASI'
   },
   tailorATrip: {
-    en: 'TAILOR A TRIP',
-    fr: 'CRÉER UN VOYAGE',
+    en: 'CUSTOMISE TRIP',
+    fr: 'PERSONNALISER LE VOYAGE',
     sw: 'PANGA SAFARI'
   },
   login: {
@@ -63,9 +64,9 @@ const TRANSLATIONS: Translations = {
 
   // Top Bar
   address: {
-    en: 'Plot 54, Kampala Road, Kampala · Uganda',
-    fr: 'Plot 54, Kampala Road, Kampala · Ouganda',
-    sw: 'Plot 54, Kampala Road, Kampala · Uganda'
+    en: 'Nakawa, Sentamu Kavule A · P.O. Box 223221, Kampala, Uganda',
+    fr: 'Nakawa, Sentamu Kavule A · P.O. Box 223221, Kampala, Ouganda',
+    sw: 'Nakawa, Sentamu Kavule A · P.O. Box 223221, Kampala, Uganda'
   },
   licensedOperator: {
     en: 'Direct Licensed UWA & RDB Safari Operator',

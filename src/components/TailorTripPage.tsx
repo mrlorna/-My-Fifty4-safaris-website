@@ -7,7 +7,6 @@ import {
   Users,
   Compass,
   MapPin,
-  Sparkles,
   ShieldCheck,
   Send,
   MessageCircle,
@@ -18,7 +17,8 @@ import {
   Clock
 } from 'lucide-react';
 import { PageView, SafariEnquiry } from '../types';
-import { saveEnquiry } from '../services/enquiryStorage';
+import { submitEnquiryToBackend } from '../services/enquiryStorage';
+import { CountryFlag } from './CountryFlag';
 
 interface TailorTripPageProps {
   onBack: () => void;
@@ -115,17 +115,17 @@ const COUNTRY_OPTIONS: CountryOption[] = [
     ]
   },
   {
-    id: 'Zambia & Victoria Falls',
-    name: 'Zambia & Victoria Falls',
-    flag: '🇿🇲',
-    tagline: 'Victoria Falls Wonder, South Luangwa Leopards & Zambezi River',
-    image: '/src/assets/images/queen_elizabeth_savannah_lions_1792866692167.jpg',
+    id: 'Nepal',
+    name: 'Nepal',
+    flag: '🇳🇵',
+    tagline: 'Kathmandu Heritage, Cultural Exchange & Khopra Dada Ridge Trek',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.52__1__b25b97ac.jpeg',
     popularPlaces: [
-      'Victoria Falls (Mosi-oa-Tunya) & Livingstone',
-      'South Luangwa National Park (Walking Safaris)',
-      'Lower Zambezi National Park (River Canoeing)',
-      'Kafue National Park (Vast Pure Wilderness)',
-      'Devils Pool & Sunset Zambezi River Cruises'
+      'Kathmandu Valley (Temples, Courtyards & Sadhus)',
+      'Khopra Dada Ridge Trek (3,660m, Myagdi)',
+      'Pokhara & Pumdikot Shiva Hilltop Statue',
+      'Local Cultural Exchange & Traditional Dress Evenings',
+      'Mountain 4x4 Overland Valley Drives'
     ]
   }
 ];
@@ -214,7 +214,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
 
@@ -230,7 +230,6 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
     setIsSubmitting(true);
 
     try {
-      // Build a comprehensive notes payload including customer described places
       const combinedPlacesInfo = [
         `Destination Country: ${selectedCountry}`,
         selectedPlaces.length > 0 ? `Selected Highlights: ${selectedPlaces.join(', ')}` : '',
@@ -242,55 +241,27 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
         phone.trim() ? `Phone/WhatsApp: ${phone.trim()}` : 'Phone: Not provided',
         countryOfResidence.trim() ? `Country of Residence: ${countryOfResidence.trim()}` : '',
         additionalRequests.trim() ? `Additional Notes: ${additionalRequests.trim()}` : '',
-        `Notification Routed To: fifty4safaris@gmail.com`
+        `Notification Routed To: racheallorna@gmail.com`
       ].filter(Boolean).join('\n\n');
 
-      const created = saveEnquiry({
-        destinations: [selectedCountry], // Exactly ONE country as requested
+      const { enquiry: created } = await submitEnquiryToBackend({
+        destinations: [selectedCountry],
         departureDate,
         returnDate: returnDate || `${tripDurationDays} Days Safari`,
         dateFlexibility,
         adults,
         children,
         accommodationStyle,
-        budgetPerPerson: 'Custom Tailored',
+        budgetPerPerson: 'Custom',
         currency: 'USD',
         wildlifeInterests: selectedPlaces,
-        fullName,
-        email,
+        fullName: fullName.trim(),
+        email: email.trim(),
         phone: phone.trim() || 'Not Provided',
         country: countryOfResidence.trim() || 'Not Specified',
         tourTitle: preselectedTourTitle ? `Custom ${selectedCountry}: ${preselectedTourTitle}` : `Custom ${selectedCountry} Safari`,
         additionalRequests: combinedPlacesInfo
       });
-
-      // Email link trigger to fifty4safaris@gmail.com
-      const mailSubject = encodeURIComponent(`New Custom Safari Request: ${selectedCountry} - ${fullName}`);
-      const mailBody = encodeURIComponent(
-        `Hello Fifty4 Safaris Team,\n\nA new custom safari enquiry has been submitted:\n\n` +
-        `Client Name: ${fullName}\n` +
-        `Email: ${email}\n` +
-        `Phone/WhatsApp: ${phone || 'Not provided'}\n` +
-        `Country of Residence: ${countryOfResidence || 'Not specified'}\n` +
-        `Destination: ${selectedCountry}\n` +
-        `Places to Visit: ${selectedPlaces.join(', ')} ${placesDescription ? `(${placesDescription})` : ''}\n` +
-        `Travel Dates: ${departureDate || 'Flexible'} (~${tripDurationDays} days)\n` +
-        `Group: ${adults} Adults, ${children} Children (${travelPartyType})\n` +
-        `Lodging Style: ${accommodationStyle}\n\n` +
-        `Reference Code: ${created.referenceCode}\n`
-      );
-
-      // Attempt background trigger or fallback link
-      try {
-        const mailtoUrl = `mailto:fifty4safaris@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-        const hiddenLink = document.createElement('a');
-        hiddenLink.href = mailtoUrl;
-        hiddenLink.target = '_blank';
-        hiddenLink.rel = 'noopener noreferrer';
-        // Note: We don't force popups, but save reference
-      } catch {
-        // storage handled
-      }
 
       setIsSubmitting(false);
       setSubmittedEnquiry(created);
@@ -305,7 +276,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
   const activeCountryObj = COUNTRY_OPTIONS.find((c) => c.id === selectedCountry) || COUNTRY_OPTIONS[0];
 
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen py-8 sm:py-12">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-8 sm:py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-8">
         {/* Breadcrumb Navigation */}
         <div className="pb-4">
@@ -341,7 +312,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
             </div>
 
             {/* Quick summary box */}
-            <div className="bg-[#FAF7F2] p-5 sm:p-6 rounded-xl border border-neutral-200 text-left max-w-md mx-auto space-y-2.5 text-xs">
+            <div className="bg-[#EDF5F0] p-5 sm:p-6 rounded-xl border border-neutral-200 text-left max-w-md mx-auto space-y-2.5 text-xs">
               <div className="flex justify-between items-center pb-2 border-b border-neutral-200">
                 <span className="text-neutral-500 font-medium">Reference Code</span>
                 <span className="font-mono font-bold text-[#16422b] text-sm bg-white px-2.5 py-1 rounded border border-neutral-200">
@@ -422,7 +393,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                     disabled={s.step > currentStep}
                     className={`py-2.5 px-2 rounded-lg transition-all flex flex-col items-center gap-1 cursor-pointer ${
                       s.step === currentStep
-                        ? 'bg-[#FAF7EE] text-[#16422b] font-bold shadow-md'
+                        ? 'bg-[#EDF5F0] text-[#16422b] font-bold shadow-md'
                         : s.step < currentStep
                         ? 'bg-white/15 text-white hover:bg-white/25'
                         : 'bg-white/5 text-white/40 cursor-not-allowed'
@@ -471,13 +442,13 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                           onClick={() => handleSelectCountry(c.id)}
                           className={`rounded-xl border p-4 cursor-pointer transition-all flex flex-col justify-between relative group ${
                             isSelected
-                              ? 'border-[#16422b] bg-[#FAF7EE] shadow-md ring-2 ring-[#16422b]/30'
+                              ? 'border-[#16422b] bg-[#EDF5F0] shadow-md ring-2 ring-[#16422b]/30'
                               : 'border-neutral-200 hover:border-neutral-400 bg-white'
                           }`}
                         >
                           <div>
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-2xl">{c.flag}</span>
+                              <CountryFlag code={c.id} label={c.name} className="w-8 h-5" />
                               <div
                                 className={`w-5 h-5 rounded-full flex items-center justify-center text-xs transition-colors ${
                                   isSelected
@@ -508,7 +479,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                   </div>
 
                   {/* Section 2: Describe Places in the Selected Country */}
-                  <div className="bg-[#FAF7EE]/60 rounded-xl p-5 sm:p-6 border border-neutral-200 space-y-5">
+                  <div className="bg-[#EDF5F0]/60 rounded-xl p-5 sm:p-6 border border-neutral-200 space-y-5">
                     <div>
                       <div className="flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-[#16422b]" />
@@ -584,7 +555,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                   </div>
 
                   {/* Dates Box */}
-                  <div className="bg-[#FAF7EE]/50 p-5 sm:p-6 rounded-xl border border-neutral-200 space-y-4">
+                  <div className="bg-[#EDF5F0]/50 p-5 sm:p-6 rounded-xl border border-neutral-200 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5 flex items-center gap-1.5">
@@ -649,7 +620,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                   </div>
 
                   {/* Group Size & Party Type */}
-                  <div className="bg-[#FAF7EE]/50 p-5 sm:p-6 rounded-xl border border-neutral-200 space-y-5">
+                  <div className="bg-[#EDF5F0]/50 p-5 sm:p-6 rounded-xl border border-neutral-200 space-y-5">
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2 flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5 text-[#16422b]" />
@@ -789,7 +760,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                         onClick={() => setAccommodationStyle(style.id)}
                         className={`p-4 sm:p-5 rounded-xl border cursor-pointer transition-all ${
                           accommodationStyle === style.id
-                            ? 'border-[#16422b] bg-[#FAF7EE] ring-2 ring-[#16422b]/30 shadow-xs'
+                            ? 'border-[#16422b] bg-[#EDF5F0] ring-2 ring-[#16422b]/30 shadow-xs'
                             : 'border-neutral-200 hover:border-neutral-300 bg-white'
                         }`}
                       >
@@ -833,7 +804,7 @@ export const TailorTripPage: React.FC<TailorTripPageProps> = ({
                   </div>
 
                   {/* Summary Review Card */}
-                  <div className="bg-[#FAF7EE] p-4 sm:p-5 rounded-xl border border-neutral-200 text-xs text-neutral-700 space-y-1.5">
+                  <div className="bg-[#EDF5F0] p-4 sm:p-5 rounded-xl border border-neutral-200 text-xs text-neutral-700 space-y-1.5">
                     <span className="font-bold text-[#16422b] uppercase tracking-wider text-[10px] block">
                       Safari Summary
                     </span>

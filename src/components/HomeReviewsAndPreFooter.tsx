@@ -102,7 +102,7 @@ export const HomeReviewsAndPreFooter: React.FC<HomeReviewsAndPreFooterProps> = (
           </div>
 
           {/* Review Box Container */}
-          <div className="bg-[#FAF7EE] rounded-xl border border-neutral-200 p-6 sm:p-8 max-w-6xl mx-auto shadow-xs relative">
+          <div className="bg-[#EDF5F0] rounded-xl border border-neutral-200 p-6 sm:p-8 max-w-6xl mx-auto shadow-xs relative">
             {/* Top Bar inside box: Google Reviews + Review us on Google button */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-neutral-200 gap-4">
               <div className="flex items-center gap-2 text-sm sm:text-base">
@@ -212,11 +212,11 @@ export const HomeReviewsAndPreFooter: React.FC<HomeReviewsAndPreFooterProps> = (
 
       {/* 2. Full-Width Callout Strip (Background image with centered white serif title & Contact Us button) */}
       <section className="relative h-[280px] sm:h-[340px] flex items-center justify-center text-center overflow-hidden">
-        {/* Background Image - Bright, saturated, luminous */}
+        {/* Background Image - African sunset with acacia, elephants, and Kilimanjaro */}
         <img
-          src="/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg"
-          alt="African safari landscape"
-          className="absolute inset-0 w-full h-full object-cover object-center filter brightness-105 contrast-105 saturate-120"
+          src="/assets/aistudio/a15d7de64572989325df9ac5fadc6fdb_e5fa63d0.jpg"
+          alt="African sunset savannah landscape"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
         {/* Minimal Tint Overlay for crisp legibility */}
@@ -231,7 +231,7 @@ export const HomeReviewsAndPreFooter: React.FC<HomeReviewsAndPreFooterProps> = (
 
           <button
             onClick={() => onNavigate('contact')}
-            className="px-8 py-3 bg-[#FAF7EE] hover:bg-white text-[#16422b] border border-white/40 text-xs font-bold uppercase tracking-widest rounded shadow-lg transition-all active:scale-95 cursor-pointer"
+            className="px-8 py-3 bg-[#EDF5F0] hover:bg-white text-[#16422b] border border-white/40 text-xs font-bold uppercase tracking-widest rounded shadow-lg transition-all active:scale-95 cursor-pointer"
           >
             Contact Us
           </button>

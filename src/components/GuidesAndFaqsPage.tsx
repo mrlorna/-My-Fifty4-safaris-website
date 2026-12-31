@@ -75,7 +75,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
   });
 
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen py-10 sm:py-16">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header */}
         <div className="mb-8 pb-6 border-b border-[#151713]/10">
@@ -167,7 +167,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
               {/* 3 Visa Categories Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
                 {/* Card 1: Uganda Tourist e-Visa */}
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 flex flex-col justify-between">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 flex flex-col justify-between">
                   <div className="space-y-3">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#16422b] bg-white px-2.5 py-1 rounded shadow-xs inline-block">
                       Uganda Ordinary
@@ -198,7 +198,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                 {/* Card 2: East Africa Tourist Visa */}
                 <div className="p-6 rounded-xl bg-[#16422b] text-white flex flex-col justify-between shadow-md">
                   <div className="space-y-3">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#16422b] bg-[#FAF7EE] px-2.5 py-1 rounded shadow-xs inline-block">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#16422b] bg-[#EDF5F0] px-2.5 py-1 rounded shadow-xs inline-block">
                       Recommended
                     </span>
                     <h3 className="font-serif-luxury text-xl font-bold text-white">
@@ -225,7 +225,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                 </div>
 
                 {/* Card 3: Health & Yellow Fever Card */}
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 flex flex-col justify-between">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 flex flex-col justify-between">
                   <div className="space-y-3">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-900 bg-amber-100 px-2.5 py-1 rounded shadow-xs inline-block">
                       Mandatory Health
@@ -288,7 +288,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Box 1: Primate Trekking & Safari Attire */}
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 space-y-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#16422b] block">
                     1. Gorilla & Chimp Trekking Wardrobe
                   </span>
@@ -316,7 +316,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                 </div>
 
                 {/* Box 2: Luggage Rules & Bush Flight Limits */}
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 space-y-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#16422b] block">
                     2. Luggage & Aircraft Weight Strict Limits
                   </span>
@@ -340,7 +340,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                 </div>
 
                 {/* Box 3: US Dollars Currency Guidelines */}
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 space-y-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#16422b] block">
                     3. Currency & Cash Rules (Strict Year 2013+)
                   </span>
@@ -364,7 +364,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                 </div>
 
                 {/* Box 4: Power, Plugs & Photography */}
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 space-y-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#16422b] block">
                     4. Electrical Plugs & Wildlife Photography
                   </span>
@@ -410,7 +410,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
               {/* Flying Doctors Highlight Banner */}
               <div className="p-6 rounded-xl bg-[#16422b] text-white flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-2">
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#16422b] bg-[#FAF7EE] px-2.5 py-1 rounded shadow-xs inline-block">
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#16422b] bg-[#EDF5F0] px-2.5 py-1 rounded shadow-xs inline-block">
                     Automatically Included On All Safaris
                   </span>
                   <h3 className="font-serif-luxury text-2xl font-bold text-white">
@@ -429,7 +429,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
 
               {/* What Is Covered vs What To Buy */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 space-y-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#16422b] block">
                     What Fifty4 Safaris Provides
                   </span>
@@ -449,7 +449,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 space-y-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#16422b] block">
                     What You Must Purchase Privately
                   </span>
@@ -767,7 +767,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
 
               {/* 3 Step Process */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 text-center space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 text-center space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#16422b] text-white flex items-center justify-center font-bold text-lg mx-auto">
                     1
                   </div>
@@ -779,7 +779,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                   </p>
                 </div>
 
-                <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 text-center space-y-3">
+                <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 text-center space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#16422b] text-white flex items-center justify-center font-bold text-lg mx-auto">
                     2
                   </div>
@@ -792,7 +792,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                 </div>
 
                 <div className="p-6 rounded-xl bg-[#16422b] text-white text-center space-y-3 shadow-md">
-                  <div className="w-12 h-12 rounded-full bg-[#FAF7EE] text-[#16422b] flex items-center justify-center font-bold text-lg mx-auto">
+                  <div className="w-12 h-12 rounded-full bg-[#EDF5F0] text-[#16422b] flex items-center justify-center font-bold text-lg mx-auto">
                     3
                   </div>
                   <h3 className="font-serif-luxury text-lg font-bold text-white">
@@ -805,7 +805,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
               </div>
 
               {/* Referral Form CTA */}
-              <div className="p-6 rounded-xl bg-[#FAF7EE] border border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="p-6 rounded-xl bg-[#EDF5F0] border border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
                   <h4 className="font-serif-luxury text-xl font-bold text-[#151713] mb-1">
                     Ready to refer a fellow traveler?
@@ -907,7 +907,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
             </div>
 
             {/* Still have questions banner */}
-            <div className="p-6 bg-[#FAF7EE] rounded-xl border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+            <div className="p-6 bg-[#EDF5F0] rounded-xl border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
               <div>
                 <h3 className="font-serif-luxury text-xl font-bold text-[#151713]">
                   Have a specific question about your safari?
@@ -968,7 +968,7 @@ export const GuidesAndFaqsPage: React.FC<GuidesAndFaqsPageProps> = ({
                     image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80'
                   }
                 ].map((item, idx) => (
-                  <div key={idx} className="rounded-xl overflow-hidden border border-neutral-200 flex flex-col justify-between bg-[#FAF7EE] shadow-xs group">
+                  <div key={idx} className="rounded-xl overflow-hidden border border-neutral-200 flex flex-col justify-between bg-[#EDF5F0] shadow-xs group">
                     <div>
                       <div className="h-48 overflow-hidden">
                         <img

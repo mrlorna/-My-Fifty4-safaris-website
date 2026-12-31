@@ -69,7 +69,7 @@ export const TRAVEL_STYLES_DATA: TravelStyleInfo[] = [
     name: 'Adventure and Nature',
     shortDescription: 'Pioneering walking safaris, white-water Nile rafting, volcano ascents, and remote wilderness camps.',
     fullDescription:
-      'Step beyond the confines of safari vehicles. Trek on foot alongside armed wildlife scouts in Zambia’s South Luangwa, raft the Class V rapids of the Victoria Nile at Jinja, conquer the glacial peaks of the Rwenzori Mountains, or kayak between tropical islands on Lake Kivu.',
+      'Step beyond the confines of safari vehicles. Trek on foot alongside armed wildlife scouts in Lake Mburo, raft the Class V rapids of the Victoria Nile at Jinja, conquer the glacial peaks of the Rwenzori Mountains, or kayak between tropical islands on Lake Kivu.',
     idealFor: 'Active travelers, thrill seekers, hikers, and explorers craving tactile immersion in the elements.',
     keyFeatures: [
       'Authentic walking safaris with certified professional walking guides',
@@ -109,10 +109,10 @@ export const TRAVEL_STYLES_DATA: TravelStyleInfo[] = [
   {
     id: 'multi-country',
     name: 'Multi-Country African Journeys',
-    shortDescription: 'Seamless cross-border itineraries linking Uganda, Rwanda, Kenya, Tanzania, and Zambia.',
+    shortDescription: 'Seamless cross-border itineraries linking Uganda, Rwanda, Kenya, and Tanzania.',
     fullDescription:
-      'Why choose just one country when Africa’s wonders flow together? Fifty4 Safaris coordinates complex multi-nation logistics: clear border crossings, synchronized aviation hops, and unified ground management so you experience the full breadth of East and Southern Africa in one fluid journey.',
-    idealFor: 'Time-efficient international visitors wanting to check off gorillas, the Great Migration, and Victoria Falls.',
+      'Why choose just one country when Africa’s wonders flow together? Fifty4 Safaris coordinates complex multi-nation logistics: clear border crossings, synchronized aviation hops, and unified ground management so you experience the full breadth of East Africa in one fluid journey.',
+    idealFor: 'Time-efficient international visitors wanting to check off gorillas, the Great Migration, and Indian Ocean beaches.',
     keyFeatures: [
       'Single point of contact for multi-border visas, transfers, and permits',
       'Streamlined baggage handling and regional charter coordination',

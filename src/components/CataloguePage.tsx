@@ -52,7 +52,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
     'Beach and Safari Combinations'
   ];
 
-  const destinationsList = ['All', 'Uganda', 'Kenya', 'Tanzania', 'Rwanda', 'Zambia', 'Multi-Country'];
+  const destinationsList = ['All', 'Uganda', 'Kenya', 'Tanzania', 'Rwanda', 'Multi-Country'];
 
   const filteredTours = useMemo(() => {
     return tours
@@ -128,7 +128,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
     maxPrice < 15000;
 
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen py-10 sm:py-16">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header Breadcrumb & Title */}
         <div className="mb-8 pb-6 border-b border-[#151713]/10">
@@ -141,7 +141,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                 Safari & Tour Catalogue
               </h1>
               <p className="text-sm text-neutral-600 mt-2 max-w-2xl">
-                Browse our thoughtfully planned African expeditions across Uganda, Kenya, Tanzania, Rwanda, and Zambia. Each itinerary can be booked as a guaranteed small group or customized privately.
+                Browse our thoughtfully planned African expeditions across Uganda, Kenya, Tanzania, and Rwanda. Each itinerary can be booked as a guaranteed small group or customized privately.
               </p>
             </div>
             <button
@@ -163,7 +163,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
               placeholder="Search gorillas, Serengeti, lions..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-[#FAF7F2] border border-neutral-300 rounded-md text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
+              className="w-full pl-9 pr-4 py-2 bg-[#EDF5F0] border border-neutral-300 rounded-md text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
             />
             {searchQuery && (
               <button
@@ -187,7 +187,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-[#FAF7F2] border border-neutral-300 rounded-md px-2.5 py-1.5 text-xs font-semibold text-neutral-800 focus:outline-none focus:ring-1 focus:ring-[#16422b]"
+                className="bg-[#EDF5F0] border border-neutral-300 rounded-md px-2.5 py-1.5 text-xs font-semibold text-neutral-800 focus:outline-none focus:ring-1 focus:ring-[#16422b]"
               >
                 <option value="featured">Featured First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -198,7 +198,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
             </div>
 
             {/* View Mode Buttons */}
-            <div className="hidden sm:flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-md border border-neutral-200">
+            <div className="hidden sm:flex items-center gap-1 bg-[#EDF5F0] p-1 rounded-md border border-neutral-200">
               <button
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded text-neutral-600 hover:text-neutral-900 cursor-pointer ${
@@ -263,7 +263,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                       onClick={() => setSelectedDestination(d)}
                       className={`w-full text-left px-2.5 py-1.5 rounded text-xs transition-colors cursor-pointer flex items-center justify-between ${
                         selectedDestination === d
-                          ? 'bg-[#FAF7F2] text-[#16422b] font-bold border-l-2 border-[#16422b]'
+                          ? 'bg-[#EDF5F0] text-[#16422b] font-bold border-l-2 border-[#16422b]'
                           : 'text-neutral-600 hover:bg-neutral-50'
                       }`}
                     >
@@ -291,7 +291,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                       onClick={() => setSelectedCategory(c)}
                       className={`w-full text-left px-2.5 py-1.5 rounded text-xs transition-colors cursor-pointer flex items-center justify-between ${
                         selectedCategory === c
-                          ? 'bg-[#FAF7F2] text-[#16422b] font-bold border-l-2 border-[#16422b]'
+                          ? 'bg-[#EDF5F0] text-[#16422b] font-bold border-l-2 border-[#16422b]'
                           : 'text-neutral-600 hover:bg-neutral-50'
                       }`}
                     >
@@ -320,7 +320,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                       className={`py-1.5 px-2 text-xs font-medium rounded border text-center transition-all cursor-pointer ${
                         selectedDuration === dur.id
                           ? 'bg-[#151713] text-white border-[#151713]'
-                          : 'bg-[#FAF7F2] text-neutral-700 border-neutral-200'
+                          : 'bg-[#EDF5F0] text-neutral-700 border-neutral-200'
                       }`}
                     >
                       {dur.label}

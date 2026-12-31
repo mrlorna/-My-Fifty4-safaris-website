@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, MessageCircle, Send, CheckCircle, ShieldCheck } from 'lucide-react';
-import { saveEnquiry } from '../services/enquiryStorage';
+import { Mail, MapPin, Clock, MessageCircle, Send, CheckCircle } from 'lucide-react';
+import { submitContactToBackend } from '../services/enquiryStorage';
 
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -8,44 +8,43 @@ export const ContactPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [destination, setDestination] = useState('Uganda');
   const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [referenceCode, setReferenceCode] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    setErrorMessage('');
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setErrorMessage('Please enter your name, email address, and message.');
+      return;
+    }
 
-    const saved = saveEnquiry({
-      destinations: [destination],
-      departureDate: 'Inquiry',
-      returnDate: 'N/A',
-      dateFlexibility: 'Flexible Season',
-      adults: 2,
-      children: 0,
-      accommodationStyle: 'Luxury Eco-Lodges',
-      budgetPerPerson: '$5,000 - $7,500',
-      currency: 'USD',
-      wildlifeInterests: ['General East Africa Inquiry'],
-      fullName: name,
-      email,
-      phone: phone || '+256',
-      country: 'International',
-      tourTitle: 'General Contact Inquiry',
-      additionalRequests: message
-    });
+    setIsSubmitting(true);
+    try {
+      const { enquiry } = await submitContactToBackend({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        destination,
+        message: message.trim()
+      });
 
-    setReferenceCode(saved.referenceCode);
-    setIsSubmitted(true);
+      setReferenceCode(enquiry.referenceCode);
+      setIsSubmitted(true);
+    } catch {
+      setErrorMessage('Could not send message right now. Please try WhatsApp below.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen py-10 sm:py-16">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header */}
         <div className="mb-12 pb-6 border-b border-[#151713]/10">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#16422b] block mb-2">
-            Get in Touch With Our Ground Team
-          </span>
           <h1 className="font-serif-luxury text-3xl sm:text-5xl font-bold tracking-tight text-[#151713]">
             Contact Fifty4 Safaris
           </h1>
@@ -67,17 +66,8 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-4 h-4 text-[#16422b] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-neutral-900">Kampala Headquarters:</strong>
-                    Plot 14, Kololo Hill / Lugogo Bypass<br />
-                    P.O. Box 7122, Kampala, Uganda
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#16422b] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-neutral-900">Entebbe Operations & Depot:</strong>
-                    Portal Road (3 km from Entebbe International Airport)<br />
-                    Entebbe, Uganda
+                    Nakawa, Sentamu Kavule A<br />
+                    P.O. Box 223221, Kampala, Uganda
                   </div>
                 </div>
 
@@ -136,15 +126,6 @@ export const ContactPage: React.FC = () => {
                 </a>
               </div>
             </div>
-
-            {/* Accreditation Badge */}
-            <div className="bg-[#FAF7F2] p-5 rounded-xl border border-neutral-200 flex items-center gap-3 text-xs text-neutral-600">
-              <ShieldCheck className="w-8 h-8 text-[#16422b] shrink-0" />
-              <div>
-                <strong className="text-neutral-900 block">Uganda Tourism Board Licensed:</strong>
-                Member of the Association of Uganda Tour Operators (AUTO) & partner of the Uganda Wildlife Authority (UWA).
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Contact & General Inquiry Form */}
@@ -159,20 +140,43 @@ export const ContactPage: React.FC = () => {
                     Thank You for Contacting Fifty4 Safaris
                   </h3>
                   <p className="text-sm text-neutral-600 max-w-md mx-auto mb-6 leading-relaxed">
-                    We have received your message under reference <strong className="font-mono text-black">{referenceCode}</strong>. A senior safari planner will respond to your email within 24 business hours.
+                    We have received your message under reference <strong className="font-mono text-black">{referenceCode}</strong> and routed it to our desk at <strong>racheallorna@gmail.com</strong>. A safari planner will respond to your email within 24 hours.
                   </p>
-                  <button
-                    onClick={() => {
-                      setIsSubmitted(false);
-                      setMessage('');
-                    }}
-                    className="px-6 py-2.5 bg-[#16422b] text-white text-xs font-bold uppercase tracking-wider rounded cursor-pointer"
-                  >
-                    Send Another Message
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={`https://wa.me/256764544719?text=${encodeURIComponent(`Hello Fifty4 Safaris, I sent an inquiry (${referenceCode}) from ${name} regarding ${destination}: ${message}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold uppercase tracking-wider rounded flex items-center gap-1.5"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Send on WhatsApp</span>
+                    </a>
+                    <a
+                      href={`mailto:racheallorna@gmail.com?subject=${encodeURIComponent(`Fifty4 Safaris Contact [${referenceCode}] - ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nDestination: ${destination}\nReference: ${referenceCode}\n\nMessage:\n${message}`)}`}
+                      className="px-5 py-2.5 bg-white hover:bg-neutral-100 text-[#16422b] border border-[#16422b] text-xs font-bold uppercase tracking-wider rounded flex items-center gap-1.5"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Open Email Copy</span>
+                    </a>
+                    <button
+                      onClick={() => {
+                        setIsSubmitted(false);
+                        setMessage('');
+                      }}
+                      className="px-6 py-2.5 bg-[#16422b] text-white text-xs font-bold uppercase tracking-wider rounded cursor-pointer"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  {errorMessage && (
+                    <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+                      {errorMessage}
+                    </div>
+                  )}
                   <div>
                     <h3 className="font-serif-luxury text-2xl font-bold text-[#151713] mb-1">
                       Send Us an Inquiry
@@ -193,7 +197,7 @@ export const ContactPage: React.FC = () => {
                         placeholder="e.g. Sarah Jenkins"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full bg-[#FAF7F2] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
+                        className="w-full bg-[#EDF5F0] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
                       />
                     </div>
 
@@ -207,7 +211,7 @@ export const ContactPage: React.FC = () => {
                         placeholder="e.g. sarah@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-[#FAF7F2] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
+                        className="w-full bg-[#EDF5F0] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
                       />
                     </div>
                   </div>
@@ -222,7 +226,7 @@ export const ContactPage: React.FC = () => {
                         placeholder="e.g. +1 555-0192"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full bg-[#FAF7F2] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
+                        className="w-full bg-[#EDF5F0] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
                       />
                     </div>
 
@@ -233,13 +237,12 @@ export const ContactPage: React.FC = () => {
                       <select
                         value={destination}
                         onChange={(e) => setDestination(e.target.value)}
-                        className="w-full bg-[#FAF7F2] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
+                        className="w-full bg-[#EDF5F0] border border-neutral-300 rounded-md px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
                       >
                         <option value="Uganda">Uganda (Gorillas & Savannah)</option>
                         <option value="Kenya">Kenya (Masai Mara & Big 5)</option>
                         <option value="Tanzania">Tanzania (Serengeti & Zanzibar)</option>
                         <option value="Rwanda">Rwanda (Volcanoes & Primates)</option>
-                        <option value="Zambia">Zambia (South Luangwa & Falls)</option>
                         <option value="Multi-Country">Multi-Country East Africa</option>
                       </select>
                     </div>
@@ -255,16 +258,17 @@ export const ContactPage: React.FC = () => {
                       placeholder="Please let us know your planned travel months, number of guests, or any specific wildlife wishlist..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-neutral-300 rounded-md p-3 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
+                      className="w-full bg-[#EDF5F0] border border-neutral-300 rounded-md p-3 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#16422b]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3 bg-[#16422b] hover:bg-[#103321] text-white font-bold text-xs uppercase tracking-wider rounded-md shadow transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full py-3 bg-[#16422b] hover:bg-[#103321] disabled:bg-neutral-400 text-white font-bold text-xs uppercase tracking-wider rounded-md shadow transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Message to Kampala Desk</span>
+                    <span>{isSubmitting ? 'Sending Message...' : 'Send Message'}</span>
                   </button>
                 </form>
               )}

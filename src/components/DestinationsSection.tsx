@@ -11,38 +11,45 @@ interface DestinationCard {
   id: string;
   name: string;
   image: string;
+  objectPosition?: string;
 }
 
 const DESTINATION_CARDS: DestinationCard[] = [
   {
     id: 'uganda',
     name: 'Uganda',
-    image: '/src/assets/images/gorilla_bwindi_silverback_1792866690807.jpg'
+    image: '/assets/aistudio/ae3208094590d4ecac700b358540968a_0d6b5446.jpg',
+    objectPosition: 'object-[center_20%]'
   },
   {
     id: 'kenya',
     name: 'Kenya',
-    image: '/src/assets/images/serengeti_great_migration_1792866692098.jpg'
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.47__1__72af1487.jpeg',
+    objectPosition: 'object-center'
   },
   {
     id: 'tanzania',
     name: 'Tanzania',
-    image: '/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg'
+    image: '/assets/aistudio/dd2a31aa3e74ea257fcfbd9069c013eb_668730b8.jpg',
+    objectPosition: 'object-center'
   },
   {
     id: 'rwanda',
     name: 'Rwanda',
-    image: '/src/assets/images/hero_uganda_safari_landscape_1792866690847.jpg'
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.37__2__82c14b3c.jpeg',
+    objectPosition: 'object-[center_20%]'
   },
   {
     id: 'zanzibar',
     name: 'Zanzibar & Coast',
-    image: '/src/assets/images/zanzibar_swimming_snorkeling_1794315665581.jpg'
+    image: '/assets/aistudio/13579c6f65b512b5bf0c5c15facdd2eb_5e3e05e6.jpg',
+    objectPosition: 'object-[center_25%]'
   },
   {
-    id: 'zambia',
-    name: 'Zambia & Falls',
-    image: '/src/assets/images/queen_elizabeth_savannah_lions_1792866692167.jpg'
+    id: 'nepal',
+    name: 'Nepal',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.52__1__b25b97ac.jpeg',
+    objectPosition: 'object-[center_25%]'
   }
 ];
 
@@ -81,7 +88,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
               <img
                 src={dest.image}
                 alt={dest.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className={`w-full h-full object-cover ${dest.objectPosition || 'object-center'} group-hover:scale-105 transition-transform duration-700`}
               />
 
               {/* Natural Subtle Vignette for Text Legibility without discoloration */}

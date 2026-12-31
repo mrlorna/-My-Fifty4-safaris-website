@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, X, Send, Sparkles, ShieldCheck } from 'lucide-react';
+import { MessageCircle, X, Send, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export const WhatsAppButton: React.FC = () => {
@@ -31,9 +31,9 @@ export const WhatsAppButton: React.FC = () => {
     }
   ];
 
-  const handleOpenWhatsApp = (customText?: string) => {
+  const getWhatsAppUrl = (customText?: string) => {
     const textToSend = encodeURIComponent(customText || defaultGreeting);
-    window.open(`https://wa.me/${whatsappNumber}?text=${textToSend}`, '_blank', 'noopener,noreferrer');
+    return `https://wa.me/${whatsappNumber}?text=${textToSend}`;
   };
 
   return (
@@ -72,7 +72,7 @@ export const WhatsAppButton: React.FC = () => {
           </div>
 
           {/* Card Body */}
-          <div className="p-4 bg-[#FAF7EE]/50 space-y-3">
+          <div className="p-4 bg-[#EDF5F0]/50 space-y-3">
             {/* Staff Welcome Bubble */}
             <div className="bg-white p-3 rounded-xl rounded-tl-none border border-neutral-200/80 text-xs shadow-2xs space-y-1">
               <p className="font-medium text-neutral-800">
@@ -91,34 +91,36 @@ export const WhatsAppButton: React.FC = () => {
                 Quick Inquiries:
               </span>
               {quickPrompts.map((prompt, i) => (
-                <button
+                <a
                   key={i}
-                  type="button"
-                  onClick={() => handleOpenWhatsApp(prompt.text)}
+                  href={getWhatsAppUrl(prompt.text)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full p-2 text-left text-xs bg-white hover:bg-emerald-50 text-neutral-800 hover:text-[#128C7E] rounded-lg border border-neutral-200 hover:border-emerald-300 transition-all font-medium flex items-center justify-between group cursor-pointer shadow-2xs"
                 >
                   <span className="line-clamp-1">{prompt.label}</span>
                   <Send className="w-3 h-3 text-neutral-400 group-hover:text-[#128C7E] shrink-0 ml-1.5" />
-                </button>
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Card Footer CTA Button */}
+          {/* Card Footer CTA Link */}
           <div className="p-3 bg-white border-t border-neutral-100 flex items-center justify-between gap-2">
             <span className="text-[10px] text-neutral-500 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Official WhatsApp Business</span>
             </span>
 
-            <button
-              type="button"
-              onClick={() => handleOpenWhatsApp()}
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-4 py-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>Start Chat</span>
-            </button>
+            </a>
           </div>
         </div>
       )}

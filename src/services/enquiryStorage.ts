@@ -87,6 +87,151 @@ export function saveEnquiry(enquiry: Omit<SafariEnquiry, 'id' | 'referenceCode' 
   return newEnquiry;
 }
 
+export async function fetchEnquiriesFromBackend(): Promise<SafariEnquiry[]> {
+  try {
+    const res = await fetch('/api/enquiries');
+    if (!res.ok) return getStoredEnquiries();
+    const data = await res.json();
+    if (Array.isArray(data.enquiries)) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data.enquiries));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return data.enquiries;
+    }
+  } catch {
+    // Fallback to localStorage
+  }
+  return getStoredEnquiries();
+}
+
+export async function submitEnquiryToBackend(
+  enquiry: Omit<SafariEnquiry, 'id' | 'referenceCode' | 'createdAt' | 'status'>
+): Promise<{ enquiry: SafariEnquiry; emailForwarded: boolean }> {
+  try {
+    const res = await fetch('/api/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(enquiry)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.enquiry) {
+        const all = getStoredEnquiries();
+        const deduped = [data.enquiry, ...all.filter((item) => item.id !== data.enquiry.id)];
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(deduped));
+        } catch {
+          // Ignore
+        }
+        return {
+          enquiry: data.enquiry,
+          emailForwarded: Boolean(data.emailForwarded)
+        };
+      }
+    }
+  } catch {
+    // Fallback below
+  }
+
+  const localSaved = saveEnquiry(enquiry);
+  return { enquiry: localSaved, emailForwarded: false };
+}
+
+export async function submitContactToBackend(payload: {
+  name: string;
+  email: string;
+  phone: string;
+  destination: string;
+  message: string;
+}): Promise<{ enquiry: SafariEnquiry; emailForwarded: boolean }> {
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.enquiry) {
+        const all = getStoredEnquiries();
+        const deduped = [data.enquiry, ...all.filter((item) => item.id !== data.enquiry.id)];
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(deduped));
+        } catch {
+          // Ignore
+        }
+        return {
+          enquiry: data.enquiry,
+          emailForwarded: Boolean(data.emailForwarded)
+        };
+      }
+    }
+  } catch {
+    // Fallback below
+  }
+
+  const localSaved = saveEnquiry({
+    destinations: [payload.destination],
+    departureDate: 'Contact Us Inquiry',
+    returnDate: 'N/A',
+    dateFlexibility: 'Flexible Season',
+    adults: 2,
+    children: 0,
+    accommodationStyle: 'Luxury Eco-Lodges',
+    budgetPerPerson: 'Custom',
+    currency: 'USD',
+    wildlifeInterests: ['General East Africa Inquiry'],
+    fullName: payload.name,
+    email: payload.email,
+    phone: payload.phone || 'Not Provided',
+    country: 'International',
+    tourTitle: 'Contact Us Message',
+    additionalRequests: payload.message
+  });
+  return { enquiry: localSaved, emailForwarded: false };
+}
+
+export async function submitReferralToBackend(payload: {
+  yourName: string;
+  yourContact: string;
+  friendName: string;
+  friendContact: string;
+  destination: string;
+  message: string;
+}): Promise<boolean> {
+  try {
+    const res = await fetch('/api/referrals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function submitSubscriptionToBackend(payload: {
+  name: string;
+  email: string;
+  phone: string;
+  interests: string[];
+  timeline: string;
+}): Promise<boolean> {
+  try {
+    const res = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export function updateEnquiryStatus(id: string, status: SafariEnquiry['status'], notes?: string): SafariEnquiry[] {
   const all = getStoredEnquiries();
   const updated = all.map(item => {
@@ -104,6 +249,15 @@ export function updateEnquiryStatus(id: string, status: SafariEnquiry['status'],
   } catch (err) {
     console.error('Failed to update enquiry status in local storage', err);
   }
+
+  fetch(`/api/enquiries/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status, internalNotes: notes })
+  }).catch(() => {
+    // Ignore offline backend sync error
+  });
+
   return updated;
 }
 

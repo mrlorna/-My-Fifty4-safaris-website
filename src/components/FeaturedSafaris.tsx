@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TourPackage } from '../data/toursData';
 import { PageView } from '../types';
-import { ChevronLeft, ChevronRight, CheckCircle2, ArrowRight, Sparkles, Clock, Calendar } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle2, ArrowRight, Clock, Calendar } from 'lucide-react';
 
 interface FeaturedSafarisProps {
   tours: TourPackage[];
@@ -23,7 +23,8 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
       title: 'Classic Gorillas & Savannah',
       duration: '10 days / 9 nights',
       badge: 'Uganda Bestseller',
-      image: '/src/assets/images/gorilla_bwindi_silverback_1792866690807.jpg',
+      image: '/assets/aistudio/69232690d879d11ef701b81ece133e56_7b9e5b13.jpg',
+      objectPosition: 'object-[center_35%]',
       description: 'The premier East African safari circuit: intimate mountain gorilla tracking in Bwindi Impenetrable Forest, savannah game drives in Queen Elizabeth, and Kazinga boat cruises.',
       highlights: [
         'Guaranteed UWA Mountain Gorilla Permit included',
@@ -38,7 +39,8 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
       title: 'Timeless Serengeti & Mara',
       duration: '12 days / 11 nights',
       badge: 'Great Migration',
-      image: '/src/assets/images/serengeti_great_migration_1792866692098.jpg',
+      image: '/assets/aistudio/9c80d3df374b2c1d8d56956f47b130b9_48bcc76d.jpg',
+      objectPosition: 'object-center',
       description: 'Witness millions of wildebeest and zebras traverse the vast plains of Serengeti and Masai Mara, with private access to prime river crossing points.',
       highlights: [
         'Front-row mobile tented camps near dramatic river crossings',
@@ -53,7 +55,8 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
       title: 'Tree-Climbing Lions Safari',
       duration: '8 days / 7 nights',
       badge: 'Wildlife Focus',
-      image: '/src/assets/images/queen_elizabeth_savannah_lions_1792866692167.jpg',
+      image: '/assets/aistudio/f5635ab77a7150f824bc373d5cd3b689_41f384b2.jpg',
+      objectPosition: 'object-[center_20%]',
       description: 'Discover Queen Elizabeth National Park’s rare fig tree-climbing lions, hundreds of hippos on Kazinga Channel, and misty volcanic crater rims beneath the Rwenzori Mountains.',
       highlights: [
         'Ishasha sector fig trees famous for sleeping lions',
@@ -68,7 +71,8 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
       title: 'Rwanda Volcanoes & Primates',
       duration: '7 days / 6 nights',
       badge: 'Ultra Luxury',
-      image: '/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg',
+      image: '/assets/aistudio/06fff32156a716a58dea3cd4e1905947_59792c12.jpg',
+      objectPosition: 'object-[center_20%]',
       description: 'Exclusive high-end primate journey beneath the Virunga calderas, staying in ultra-luxury eco-lodges with personal butler service and private helicopter transfers.',
       highlights: [
         'Volcanoes National Park mountain gorilla family tracking',
@@ -142,40 +146,43 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* 4 Portrait Cards Grid (Exact match from screenshot: clean imagery, bottom duration & price in resting state + rich informative hover state) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6">
+          {/* 4 Portrait Cards Grid (Clean imagery, aligned card footers across desktop, tablet & mobile) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {displayTours.map((tour, idx) => (
               <div
                 key={`${tour.id}-${idx}`}
                 onClick={() => onSelectTour(tour.id)}
-                className="group relative h-[460px] sm:h-[500px] rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-end bg-neutral-900"
+                className="group relative h-[460px] sm:h-[490px] rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-end bg-neutral-900"
               >
-                {/* Bright, Vibrant High-Clarity Image */}
+                {/* Natural High-Clarity Image */}
                 <img
                   src={tour.image}
                   alt={tour.title}
-                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 filter brightness-108 contrast-105 saturate-125"
+                  className={`absolute inset-0 w-full h-full object-cover ${'objectPosition' in tour && tour.objectPosition ? tour.objectPosition : 'object-center'} group-hover:scale-105 transition-transform duration-700`}
                 />
 
                 {/* Resting State: Subtle Bottom Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
 
-                {/* Resting Explore Tour Card (Floats neatly inside the general card with margins on desktop) */}
-                <div className="relative z-10 m-3 sm:m-3.5 p-4 rounded-xl bg-black/65 backdrop-blur-md border border-white/20 text-white transition-opacity duration-300 group-hover:opacity-0 shadow-lg">
-                  <h3 className="font-serif-luxury text-lg sm:text-xl font-bold text-white mb-2 leading-snug drop-shadow-md">
+                {/* Resting Explore Tour Card (Consistently aligned and comfortably inset on desktop & tablet) */}
+                <div className="relative z-10 m-3.5 p-4 rounded-xl bg-black/70 backdrop-blur-md border border-white/20 text-white transition-opacity duration-300 group-hover:opacity-0 shadow-lg flex flex-col">
+                  <h3 className="font-serif-luxury text-lg xl:text-xl font-bold text-white leading-snug drop-shadow-md min-h-[3.25rem] flex items-end line-clamp-2">
                     {tour.title}
                   </h3>
 
-                  <div className="flex items-center justify-between gap-2 text-xs text-white/95 pt-2.5 border-t border-white/20">
-                    <span className="font-semibold text-xs sm:text-sm drop-shadow-md tracking-wide whitespace-nowrap shrink-0">
-                      {tour.duration}
-                    </span>
+                  <div className="mt-3 pt-2.5 border-t border-white/20 flex flex-col gap-2.5">
+                    <div className="flex items-center gap-1.5 text-xs text-white/90 font-medium tracking-wide">
+                      <Clock className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                      <span>{tour.duration}</span>
+                    </div>
+
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectTour(tour.id);
                       }}
-                      className="font-bold text-xs text-[#16422b] bg-[#FAF7EE] hover:bg-white px-2.5 sm:px-3 py-1.5 rounded shadow-md border border-white/40 flex items-center gap-1 cursor-pointer transition-all active:scale-95 whitespace-nowrap shrink-0"
+                      className="w-full py-2 px-3 bg-[#EDF5F0] hover:bg-white text-[#16422b] rounded-md shadow-md border border-white/40 flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
                     >
                       <span className="text-[11px] font-bold uppercase tracking-wider whitespace-nowrap leading-none">
                         Explore Tour
@@ -185,21 +192,21 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
                   </div>
                 </div>
 
-                {/* Interactive Hover Reveal: Floats within the general card with margin so it never touches the outer edge */}
-                <div className="absolute inset-2.5 sm:inset-3 z-20 bg-[#16422b]/95 p-5 sm:p-6 rounded-lg flex flex-col justify-between text-white opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-xs shadow-2xl border border-white/15">
+                {/* Interactive Hover Reveal: Floats neatly inside card margins */}
+                <div className="absolute inset-3 z-20 bg-[#16422b]/95 p-4 xl:p-5 rounded-xl flex flex-col justify-between text-white opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-xs shadow-2xl border border-white/15 overflow-hidden">
                   {/* Top: Badge + Title + Description */}
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#16422b] bg-[#FAF7EE] px-2.5 py-1 rounded shadow-xs">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#16422b] bg-[#EDF5F0] px-2 py-0.5 rounded shadow-xs truncate">
                         {tour.badge}
                       </span>
-                      <span className="text-[11px] text-white/90 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-emerald-300" />
+                      <span className="text-[11px] text-white/90 flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <Clock className="w-3 h-3 text-emerald-300" />
                         <span>{tour.duration}</span>
                       </span>
                     </div>
 
-                    <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold text-white mb-2 leading-tight">
+                    <h3 className="font-serif-luxury text-lg xl:text-xl font-bold text-white mb-2 leading-tight line-clamp-2">
                       {tour.title}
                     </h3>
 
@@ -215,7 +222,7 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
                       {tour.highlights.slice(0, 3).map((hl, i) => (
                         <div key={i} className="flex items-start gap-1.5 text-[11px] text-white/95">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                          <span className="leading-tight">{hl}</span>
+                          <span className="leading-tight line-clamp-2">{hl}</span>
                         </div>
                       ))}
                     </div>
@@ -223,23 +230,24 @@ export const FeaturedSafaris: React.FC<FeaturedSafarisProps> = ({
 
                   {/* Bottom: Season + Button CTA */}
                   <div className="pt-3 border-t border-white/20">
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="text-[11px] text-white/90 font-medium">Bespoke Guided Itinerary</span>
-                      <span className="text-[10px] text-white bg-white/15 px-2 py-0.5 rounded flex items-center gap-1 border border-white/15">
+                    <div className="flex items-center justify-between gap-2 mb-2.5 text-[10px]">
+                      <span className="text-white/90 font-medium truncate">Bespoke Guided Itinerary</span>
+                      <span className="text-white bg-white/15 px-2 py-0.5 rounded flex items-center gap-1 border border-white/15 whitespace-nowrap shrink-0">
                         <Calendar className="w-3 h-3 text-emerald-300" />
                         <span>{tour.season}</span>
                       </span>
                     </div>
 
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectTour(tour.id);
                       }}
-                      className="w-full py-2 bg-[#FAF7EE] hover:bg-white text-[#16422b] border border-white/30 text-xs font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-95"
+                      className="w-full py-2 px-3 bg-[#EDF5F0] hover:bg-white text-[#16422b] border border-white/30 text-[11px] font-bold uppercase tracking-wider rounded-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md active:scale-95"
                     >
-                      <span>View Full Safari Itinerary</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <span className="whitespace-nowrap">View Full Safari Itinerary</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </button>
                   </div>
                 </div>

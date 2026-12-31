@@ -21,29 +21,29 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   // Leadership & Team
   const TEAM_MEMBERS = [
     {
-      name: 'Racheal Lorna',
+      name: 'Mbeiza',
       role: 'Lead Tour Guide & Safari Director',
       photo: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_15.30.54_5e6fe3c6.jpeg'
     },
     {
-      name: 'Jojo',
+      name: 'Staff 2',
       role: 'Tour Operations & Reservations Specialist',
-      photo: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_15.30.54__1__009e6a6a.jpeg'
+      photo: null
     },
     {
-      name: 'Linda',
+      name: 'Staff 3',
       role: 'Client Experience Coordinator',
       photo: null
     },
     {
-      name: 'Jolly',
+      name: 'Staff 4',
       role: 'Safari Guide & Wildlife Specialist',
       photo: null
     }
   ];
 
   return (
-    <div className="bg-[#FAF7EE] text-[#151713] min-h-screen">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen">
       {/* 1. HERO BANNER: SAFARI VAN WITH GUIDE AS IT WAS BEFORE */}
       <div className="relative h-[340px] sm:h-[440px] w-full overflow-hidden flex items-center justify-center bg-neutral-900">
         <img
@@ -169,7 +169,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
             {/* Vision Card */}
-            <div className="bg-[#FAF7EE] p-8 rounded-2xl border border-neutral-200 shadow-xs flex flex-col justify-between">
+            <div className="bg-[#EDF5F0] p-8 rounded-2xl border border-neutral-200 shadow-xs flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#16422b] text-white flex items-center justify-center mb-5 shadow-sm">
                   <Eye className="w-6 h-6" />
@@ -187,7 +187,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
 
             {/* Mission Card */}
-            <div className="bg-[#FAF7EE] p-8 rounded-2xl border border-neutral-200 shadow-xs flex flex-col justify-between">
+            <div className="bg-[#EDF5F0] p-8 rounded-2xl border border-neutral-200 shadow-xs flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#16422b] text-white flex items-center justify-center mb-5 shadow-sm">
                   <Target className="w-6 h-6" />
@@ -257,7 +257,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* 6. REAL MOMENTS ACROSS EAST AFRICA */}
-      <section className="py-14 sm:py-20 bg-[#FAF7EE] border-b border-neutral-200">
+      <section className="py-14 sm:py-20 bg-[#EDF5F0] border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#151713]">

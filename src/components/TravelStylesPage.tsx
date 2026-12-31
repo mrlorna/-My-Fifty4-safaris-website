@@ -1,7 +1,7 @@
 import React from 'react';
 import { TRAVEL_STYLES_DATA } from '../data/travelStylesData';
 import { PageView } from '../types';
-import { CheckCircle, ArrowRight, Compass, Sparkles } from 'lucide-react';
+import { CheckCircle, ArrowRight, Compass } from 'lucide-react';
 
 interface TravelStylesPageProps {
   onNavigate: (page: PageView, filter?: string) => void;
@@ -15,7 +15,7 @@ export const TravelStylesPage: React.FC<TravelStylesPageProps> = ({
   onFilterToursByCategory
 }) => {
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen py-10 sm:py-16">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header */}
         <div className="mb-12 pb-6 border-b border-[#151713]/10">
@@ -67,7 +67,7 @@ export const TravelStylesPage: React.FC<TravelStylesPageProps> = ({
                   {style.fullDescription}
                 </p>
 
-                <div className="mb-5 p-3 bg-[#FAF7F2] rounded-lg border border-neutral-200 text-xs">
+                <div className="mb-5 p-3 bg-[#EDF5F0] rounded-lg border border-neutral-200 text-xs">
                   <span className="font-bold text-[#151713] block mb-1">Ideal For:</span>
                   <span className="text-neutral-600">{style.idealFor}</span>
                 </div>

@@ -5,9 +5,10 @@ import {
   CheckCircle2,
   ArrowRight,
   Send,
-  Sparkles,
   Heart
 } from 'lucide-react';
+
+import { submitReferralToBackend } from '../services/enquiryStorage';
 
 interface ReferralPageProps {
   onNavigate: (page: PageView, param?: string) => void;
@@ -27,14 +28,22 @@ export const ReferralPage: React.FC<ReferralPageProps> = ({
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!yourName.trim() || !friendName.trim() || !friendContact.trim()) return;
+    await submitReferralToBackend({
+      yourName: yourName.trim(),
+      yourContact: yourContact.trim(),
+      friendName: friendName.trim(),
+      friendContact: friendContact.trim(),
+      destination,
+      message: message.trim()
+    });
     setSubmitted(true);
   };
 
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen py-10 px-4 sm:px-8">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-10 px-4 sm:px-8">
       <div className="max-w-3xl mx-auto">
         {/* Breadcrumb */}
         <nav className="text-xs text-neutral-500 flex items-center gap-1.5 font-medium mb-6">

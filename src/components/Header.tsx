@@ -4,16 +4,15 @@ import {
   Phone,
   Menu,
   X,
-  Sparkles,
   MapPin,
   ChevronDown,
-  ChevronRight,
   Users,
   ArrowRight,
   Check,
   Globe
 } from 'lucide-react';
 import { useLanguage, LANGUAGES } from '../context/LanguageContext';
+import { CountryFlag } from './CountryFlag';
 
 interface HeaderProps {
   currentPage: PageView;
@@ -27,7 +26,7 @@ const DESTINATIONS_MENU = [
   {
     country: 'Uganda',
     code: 'uganda',
-    flag: '🇺🇬',
+    flagCode: 'ug',
     tagline: 'The Pearl of Africa · Mountain Gorillas & River Nile',
     places: [
       { name: 'Bwindi Impenetrable Forest', desc: 'World famous mountain gorilla trekking' },
@@ -43,7 +42,7 @@ const DESTINATIONS_MENU = [
   {
     country: 'Kenya',
     code: 'kenya',
-    flag: '🇰🇪',
+    flagCode: 'ke',
     tagline: 'The Safari Heart · Great Migration & Savannahs',
     places: [
       { name: 'Masai Mara National Reserve', desc: 'The Great Migration & predator capital' },
@@ -57,7 +56,7 @@ const DESTINATIONS_MENU = [
   {
     country: 'Tanzania',
     code: 'tanzania',
-    flag: '🇹🇿',
+    flagCode: 'tz',
     tagline: 'Serengeti Plains · Ngorongoro Crater & Zanzibar',
     places: [
       { name: 'Serengeti National Park', desc: 'Endless plains & year-round migration herds' },
@@ -71,13 +70,25 @@ const DESTINATIONS_MENU = [
   {
     country: 'Rwanda',
     code: 'rwanda',
-    flag: '🇷🇼',
+    flagCode: 'rw',
     tagline: 'Land of a Thousand Hills · Virunga Gorillas',
     places: [
       { name: 'Volcanoes National Park', desc: 'Mountain gorillas & endangered golden monkeys' },
       { name: 'Nyungwe Forest National Park', desc: 'Suspension canopy walkway & chimpanzee troops' },
       { name: 'Akagera National Park', desc: 'Lowland savannah with rhinos, lions & Lake Ihema' },
       { name: 'Lake Kivu & Gisenyi', desc: 'Tranquil volcanic beaches & scenic kayaking' }
+    ]
+  },
+  {
+    country: 'Nepal',
+    code: 'nepal',
+    flagCode: 'np',
+    tagline: 'Kathmandu Heritage · Khopra Dada Trek & Cultural Exchange',
+    places: [
+      { name: 'Kathmandu Valley', desc: 'Ancient temples, Pashupatinath Sadhus & heritage squares' },
+      { name: 'Khopra Dada (3,660 m)', desc: 'Panoramic Himalayan ridge hike above the clouds' },
+      { name: 'Pokhara & Pumdikot', desc: 'Shiva hilltop shrine & gateway to the Annapurnas' },
+      { name: 'Local Cultural Exchange', desc: 'Traditional dress, festivals & warm mountain hospitality' }
     ]
   }
 ];
@@ -94,9 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [destDropdownOpen, setDestDropdownOpen] = useState(false);
   const [infoDropdownOpen, setInfoDropdownOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
-  const [selectedCountryCode, setSelectedCountryCode] = useState<string | null>(null);
   const [mobileDestOpen, setMobileDestOpen] = useState(false);
-  const [mobileSelectedCountry, setMobileSelectedCountry] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const infoDropdownRef = useRef<HTMLDivElement>(null);
   const langDropdownRef = useRef<HTMLDivElement>(null);
@@ -106,7 +115,6 @@ export const Header: React.FC<HeaderProps> = ({
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setDestDropdownOpen(false);
-        setSelectedCountryCode(null);
       }
       if (infoDropdownRef.current && !infoDropdownRef.current.contains(e.target as Node)) {
         setInfoDropdownOpen(false);
@@ -150,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-neutral-200">
       {/* 1. Smaller Nav Bar Above: Contact & Address & Language */}
-      <div className="bg-[#FAF7EE] border-b border-neutral-200/90 py-1.5 px-4 sm:px-8 text-xs text-neutral-600 transition-colors">
+      <div className="bg-[#EDF5F0] border-b border-neutral-200/90 py-1.5 px-4 sm:px-8 text-xs text-neutral-600 transition-colors">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           {/* Address / Location */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -184,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white border border-neutral-300 hover:border-[#16422b] text-neutral-800 text-[11px] font-bold cursor-pointer transition-colors shadow-2xs group"
                 title="Change Language / Changer de langue / Badili Lugha"
               >
-                <span className="text-sm">{currentOption.flag}</span>
+                <CountryFlag code={currentOption.flagCode} label={currentOption.name} className="w-4 h-3" />
                 <span className="font-mono uppercase text-[11px]">{currentOption.code}</span>
                 <ChevronDown className={`w-3 h-3 text-neutral-400 group-hover:text-[#16422b] transition-transform ${langDropdownOpen ? 'rotate-180 text-[#16422b]' : ''}`} />
               </button>
@@ -208,11 +216,11 @@ export const Header: React.FC<HeaderProps> = ({
                         className={`w-full flex items-center justify-between px-3 py-2 text-xs transition-colors text-left cursor-pointer ${
                           isSelected
                             ? 'bg-emerald-50 text-[#16422b] font-bold'
-                            : 'text-neutral-700 hover:bg-[#FAF7EE]'
+                            : 'text-neutral-700 hover:bg-[#EDF5F0]'
                         }`}
                       >
                         <span className="flex items-center gap-2">
-                          <span className="text-base">{opt.flag}</span>
+                          <CountryFlag code={opt.flagCode} label={opt.name} className="w-5 h-3.5" />
                           <span>{opt.name}</span>
                         </span>
                         {isSelected && <Check className="w-3.5 h-3.5 text-[#16422b]" />}
@@ -252,22 +260,13 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Center: Navigation Items in CAPITAL LETTERS */}
         <nav className="hidden xl:flex items-center gap-7 lg:gap-8 text-xs font-bold tracking-widest text-neutral-800 uppercase">
-          {/* DESTINATIONS (Simple Country Dropdown with Side Destinations Filter) */}
+          {/* DESTINATIONS (Countries Only — Direct Navigation, No Side Panel) */}
           <div
             className="relative"
             ref={dropdownRef}
-            onMouseEnter={() => setDestDropdownOpen(true)}
-            onMouseLeave={() => {
-              // Keep open if user is exploring, or close when mouse leaves
-            }}
           >
             <button
-              onClick={() => {
-                setDestDropdownOpen(!destDropdownOpen);
-                if (destDropdownOpen) {
-                  setSelectedCountryCode(null);
-                }
-              }}
+              onClick={() => setDestDropdownOpen(!destDropdownOpen)}
               className={`flex items-center gap-1 py-1 hover:text-[#16422b] transition-colors cursor-pointer ${
                 currentPage === 'destinations' ? 'text-[#16422b] font-black border-b-2 border-[#16422b] pb-0.5' : ''
               }`}
@@ -276,156 +275,35 @@ export const Header: React.FC<HeaderProps> = ({
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${destDropdownOpen ? 'rotate-180 text-[#16422b]' : 'text-neutral-400'}`} />
             </button>
 
-            {/* Clean Dropdown: Countries only, expanding side destinations panel on click */}
             {destDropdownOpen && (
-              <div
-                className={`absolute left-0 top-full pt-2 z-50 animate-fade-in transition-all duration-200 ${
-                  selectedCountryCode ? 'w-[680px]' : 'w-64'
-                }`}
-              >
-                <div className="bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex text-left normal-case">
-                  {/* Left Column: Only Countries */}
-                  <div
-                    className={`${
-                      selectedCountryCode ? 'w-56 bg-[#FAF7EE] border-r border-neutral-200' : 'w-full bg-white'
-                    } p-2.5 flex flex-col justify-between`}
-                  >
-                    <div>
-                      <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-neutral-400 border-b border-neutral-100 flex items-center justify-between mb-1">
-                        <span>Countries</span>
-                        <span className="text-[9px] text-neutral-400 font-normal">
-                          {selectedCountryCode ? 'Click to switch' : 'Click to explore'}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1">
-                        {DESTINATIONS_MENU.map((c) => {
-                          const isSelected = selectedCountryCode === c.code;
-                          return (
-                            <button
-                              key={c.code}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedCountryCode(isSelected ? null : c.code);
-                              }}
-                              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold transition-all text-left cursor-pointer group ${
-                                isSelected
-                                  ? 'bg-[#16422b] text-white shadow-xs'
-                                  : 'text-neutral-800 hover:bg-[#FAF7EE] hover:text-[#16422b]'
-                              }`}
-                            >
-                              <span className="flex items-center gap-2.5">
-                                <span className="text-base">{c.flag}</span>
-                                <span>{c.country}</span>
-                              </span>
-                              <div className="flex items-center gap-1">
-                                <ChevronRight
-                                  className={`w-3.5 h-3.5 transition-transform ${
-                                    isSelected
-                                      ? 'text-white translate-x-0.5'
-                                      : 'text-neutral-400 group-hover:text-[#16422b] group-hover:translate-x-0.5'
-                                  }`}
-                                />
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="pt-2.5 mt-2 border-t border-neutral-100 px-1">
-                      <button
-                        onClick={() => handleNavClick('destinations')}
-                        className="text-[11px] font-bold text-[#16422b] hover:underline flex items-center gap-1 cursor-pointer w-full text-left"
-                      >
-                        <span>View all destination guides</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    </div>
+              <div className="absolute left-0 top-full pt-2 w-56 z-50 animate-fade-in">
+                <div className="bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden p-2.5 text-left normal-case">
+                  <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-neutral-400 border-b border-neutral-100 mb-1">
+                    Countries
                   </div>
 
-                  {/* Right Column: Displayed ON THE SIDE when a country is clicked (styled like offers filter) */}
-                  {selectedCountryCode && (() => {
-                    const activeCountryItem =
-                      DESTINATIONS_MENU.find((c) => c.code === selectedCountryCode) ||
-                      DESTINATIONS_MENU[0];
-                    return (
-                      <div className="flex-1 p-5 bg-white flex flex-col justify-between animate-fade-in">
-                        <div>
-                          {/* Side Header with Close button */}
-                          <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100">
-                            <div>
-                              <h4 className="font-serif-luxury text-base font-bold text-[#151713] flex items-center gap-2">
-                                <span>{activeCountryItem.flag}</span>
-                                <span>{activeCountryItem.country} Destinations</span>
-                              </h4>
-                              <p className="text-[11px] text-neutral-500 font-medium mt-0.5">
-                                {activeCountryItem.tagline}
-                              </p>
-                            </div>
+                  <div className="space-y-1">
+                    {DESTINATIONS_MENU.map((c) => (
+                      <button
+                        key={c.code}
+                        onClick={() => handleNavClick('destinations', c.code)}
+                        className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-bold text-neutral-800 hover:bg-[#EDF5F0] hover:text-[#16422b] transition-all text-left cursor-pointer"
+                      >
+                        <CountryFlag code={c.flagCode} label={c.country} className="w-5 h-3.5" />
+                        <span>{c.country}</span>
+                      </button>
+                    ))}
+                  </div>
 
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedCountryCode(null);
-                              }}
-                              className="p-1 rounded hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer"
-                              title="Close side menu"
-                            >
-                              <X className="w-4 h-4" />
-                            </button>
-                          </div>
-
-                          {/* Side Filter List (just like offers page sidebar filter) */}
-                          <div className="space-y-1.5 max-h-[310px] overflow-y-auto pr-1">
-                            {activeCountryItem.places.map((place) => (
-                              <button
-                                key={place.name}
-                                onClick={() => {
-                                  if (activeCountryItem.code === 'group-tours') {
-                                    handleNavClick('tours', 'Group');
-                                  } else {
-                                    handleNavClick('destinations', activeCountryItem.code);
-                                  }
-                                }}
-                                className="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-[#FAF7EE] text-left transition-all group cursor-pointer border border-transparent hover:border-neutral-200"
-                              >
-                                <div className="w-4 h-4 rounded border border-neutral-300 group-hover:border-[#16422b] group-hover:bg-[#16422b] group-hover:text-white flex items-center justify-center text-[10px] text-transparent transition-colors mt-0.5 shrink-0">
-                                  ✓
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <span className="text-xs font-bold text-neutral-900 group-hover:text-[#16422b] block truncate">
-                                    {place.name}
-                                  </span>
-                                  <span className="text-[11px] text-neutral-500 block truncate">
-                                    {place.desc}
-                                  </span>
-                                </div>
-                                <ChevronRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#16422b] shrink-0 mt-0.5" />
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Bottom action button */}
-                        <div className="pt-3 mt-2 border-t border-neutral-100">
-                          <button
-                            onClick={() => {
-                              if (activeCountryItem.code === 'group-tours') {
-                                handleNavClick('tours', 'Group');
-                              } else {
-                                handleNavClick('destinations', activeCountryItem.code);
-                              }
-                            }}
-                            className="w-full py-2 bg-[#16422b] hover:bg-[#103321] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
-                          >
-                            <span>Explore All {activeCountryItem.country} Safaris</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })()}
+                  <div className="pt-2.5 mt-2 border-t border-neutral-100 px-1">
+                    <button
+                      onClick={() => handleNavClick('destinations', 'all')}
+                      className="text-[11px] font-bold text-[#16422b] hover:underline flex items-center gap-1 cursor-pointer w-full text-left"
+                    >
+                      <span>View all destination guides</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -548,9 +426,8 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Solid Forest Emerald Action Button: Plan Your Safari */}
           <button
             onClick={onOpenTailorTrip}
-            className="px-5 py-2.5 bg-[#16422b] hover:bg-[#103321] text-[#FAF7EE] text-xs font-bold uppercase tracking-wider rounded transition-all cursor-pointer shadow-xs flex items-center gap-1.5 active:scale-95"
+            className="px-5 py-2.5 bg-[#16422b] hover:bg-[#103321] text-[#EDF5F0] text-xs font-bold uppercase tracking-wider rounded transition-all cursor-pointer shadow-xs flex items-center gap-1.5 active:scale-95"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#FAF7EE]" />
             <span>{t('tailorATrip')}</span>
           </button>
 
@@ -586,7 +463,7 @@ export const Header: React.FC<HeaderProps> = ({
                       : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
                   }`}
                 >
-                  <span className="mr-1">{opt.flag}</span>
+                  <CountryFlag code={opt.flagCode} label={opt.name} className="w-4 h-3 mr-1.5" />
                   <span className="uppercase">{opt.code}</span>
                 </button>
               ))}
@@ -611,50 +488,20 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
 
               {mobileDestOpen && (
-                <div className="pl-2 pt-1 pb-2 space-y-1 bg-[#FAF7EE] rounded-lg mt-1 border border-neutral-200/80">
+                <div className="pl-2 pt-1 pb-2 space-y-1 bg-[#EDF5F0] rounded-lg mt-1 border border-neutral-200/80">
                   <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-neutral-200/50">
-                    Select a Country:
+                    Countries
                   </div>
-                  {DESTINATIONS_MENU.map((c) => {
-                    const isSelected = mobileSelectedCountry === c.code;
-                    return (
-                      <div key={c.code} className="border-b border-neutral-200/40 last:border-0 pb-1 last:pb-0">
-                        <button
-                          onClick={() => setMobileSelectedCountry(isSelected ? null : c.code)}
-                          className="w-full flex items-center justify-between py-2 px-3 text-xs font-bold text-neutral-800 text-left hover:text-[#16422b]"
-                        >
-                          <span className="flex items-center gap-2">
-                            <span>{c.flag}</span>
-                            <span>{c.country}</span>
-                          </span>
-                          <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isSelected ? 'rotate-90 text-[#16422b]' : 'text-neutral-400'}`} />
-                        </button>
-
-                        {isSelected && (
-                          <div className="pl-6 pr-3 py-2 space-y-1.5 bg-white/80 rounded-md mx-2 mb-1 border border-neutral-200/60">
-                            <span className="text-[10px] font-bold uppercase text-[#16422b] block mb-1">
-                              {c.country} Destinations:
-                            </span>
-                            {c.places.map((place) => (
-                              <button
-                                key={place.name}
-                                onClick={() => handleNavClick('destinations', c.code)}
-                                className="w-full text-left py-1 text-[11px] text-neutral-700 hover:text-[#16422b] block truncate"
-                              >
-                                • {place.name}
-                              </button>
-                            ))}
-                            <button
-                              onClick={() => handleNavClick('destinations', c.code)}
-                              className="text-[10px] font-bold text-[#16422b] underline pt-1 block"
-                            >
-                              Explore all {c.country} tours →
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                  {DESTINATIONS_MENU.map((c) => (
+                    <button
+                      key={c.code}
+                      onClick={() => handleNavClick('destinations', c.code)}
+                      className="w-full flex items-center gap-2.5 py-2.5 px-3 text-xs font-bold text-neutral-800 text-left hover:text-[#16422b] rounded-md hover:bg-white/70 transition-colors cursor-pointer"
+                    >
+                      <CountryFlag code={c.flagCode} label={c.country} className="w-5 h-3.5" />
+                      <span>{c.country}</span>
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -737,10 +584,9 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
             <button
               onClick={onOpenTailorTrip}
-              className="w-full py-2.5 bg-[#16422b] hover:bg-[#103321] text-[#FAF7EE] text-xs font-bold uppercase rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="w-full py-2.5 bg-[#16422b] hover:bg-[#103321] text-[#EDF5F0] text-xs font-bold uppercase rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FAF7EE]" />
-              <span>PLAN YOUR SAFARI</span>
+              <span>{t('tailorATrip')}</span>
             </button>
           </div>
         </div>

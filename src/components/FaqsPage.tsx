@@ -9,7 +9,6 @@ import {
   HelpCircle,
   X,
   Phone,
-  Sparkles,
   CheckCircle2
 } from 'lucide-react';
 
@@ -92,7 +91,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
 
       {/* 3. Search Box in light cream container strictly matching screenshot */}
       <div className="max-w-5xl mx-auto px-4 sm:px-8 mb-12 sm:mb-16">
-        <div className="bg-[#FAF7EE] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 border border-neutral-200/80 shadow-xs">
+        <div className="bg-[#EDF5F0] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 border border-neutral-200/80 shadow-xs">
           <h2 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#151713] shrink-0">
             Search our FAQs
           </h2>
@@ -172,7 +171,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
                     </button>
 
                     {isOpen && (
-                      <div className="mt-3 pt-3 border-t border-neutral-100 text-xs sm:text-sm text-neutral-600 leading-relaxed bg-[#FAF7EE] p-4 rounded-md">
+                      <div className="mt-3 pt-3 border-t border-neutral-100 text-xs sm:text-sm text-neutral-600 leading-relaxed bg-[#EDF5F0] p-4 rounded-md">
                         {item.answer}
                       </div>
                     )}
@@ -181,7 +180,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
               })}
             </div>
           ) : (
-            <div className="text-center py-12 bg-[#FAF7EE] rounded-xl border border-neutral-200 text-neutral-600 space-y-3">
+            <div className="text-center py-12 bg-[#EDF5F0] rounded-xl border border-neutral-200 text-neutral-600 space-y-3">
               <HelpCircle className="w-8 h-8 text-neutral-400 mx-auto" />
               <p className="text-sm font-semibold">No direct answers found for "{searchQuery}".</p>
               <p className="text-xs text-neutral-500 max-w-md mx-auto">
@@ -242,7 +241,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
 
                               {/* In-place Accordion Expansion */}
                               {isOpen && (
-                                <div className="mt-2 p-3 bg-[#FAF7EE] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed animate-fade-in shadow-2xs">
+                                <div className="mt-2 p-3 bg-[#EDF5F0] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed animate-fade-in shadow-2xs">
                                   <p>{q.answer}</p>
                                   <div className="mt-2 pt-2 border-t border-neutral-200/60 flex items-center justify-between text-[11px] text-neutral-500">
                                     <span className="flex items-center gap-1 text-[#16422b] font-semibold">
@@ -296,7 +295,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
 
       {/* 6. "Can't find the information you need?" callout box strictly matching screenshot */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 mb-16">
-        <div className="bg-[#FAF7EE] rounded-2xl border border-neutral-200/90 py-12 px-6 sm:px-12 text-center max-w-4xl mx-auto shadow-xs">
+        <div className="bg-[#EDF5F0] rounded-2xl border border-neutral-200/90 py-12 px-6 sm:px-12 text-center max-w-4xl mx-auto shadow-xs">
           <h2 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#151713] mb-4">
             Can't find the information you need?
           </h2>

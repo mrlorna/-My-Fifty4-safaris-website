@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageView, SafariEnquiry } from './types';
 import { TOURS_DATA, TourPackage } from './data/toursData';
-import { getStoredEnquiries } from './services/enquiryStorage';
+import { getStoredEnquiries, fetchEnquiriesFromBackend } from './services/enquiryStorage';
 
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -31,7 +31,7 @@ import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { LanguageProvider } from './context/LanguageContext';
 
-import { ShieldCheck, Calendar, Phone, Sparkles, MessageCircle, ArrowRight, ChevronUp, Mail, MapPin, PhoneCall } from 'lucide-react';
+import { ShieldCheck, Calendar, Phone, MessageCircle, ArrowRight, ChevronUp, Mail, MapPin, PhoneCall } from 'lucide-react';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageView>('home');
@@ -54,6 +54,7 @@ export default function App() {
 
   useEffect(() => {
     setEnquiries(getStoredEnquiries());
+    fetchEnquiriesFromBackend().then((list) => setEnquiries(list));
 
     const handleScroll = () => {
       setShowBackToTop(window.scrollY > 300);
@@ -64,13 +65,14 @@ export default function App() {
 
   const refreshEnquiries = () => {
     setEnquiries(getStoredEnquiries());
+    fetchEnquiriesFromBackend().then((list) => setEnquiries(list));
   };
 
   const handleNavigate = (page: PageView, param?: string) => {
     if (page === 'tour-detail' && param) {
       setSelectedTourId(param);
-    } else if (page === 'destinations' && param) {
-      setSelectedDestId(param);
+    } else if (page === 'destinations') {
+      setSelectedDestId(param || 'all');
     } else if (page === 'tours' && param) {
       setCatalogueFilters({ destination: param });
     } else if (page === 'guides-faqs') {
@@ -119,7 +121,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#151713]">
+      <div className="min-h-screen flex flex-col bg-[#EDF5F0] text-[#151713]">
       {/* Toast Notification when lead is submitted */}
       {lastSubmittedRef && (
         <div className="bg-[#16422b] text-white px-4 py-2 text-xs font-semibold flex items-center justify-between shadow-lg sticky top-0 z-50">

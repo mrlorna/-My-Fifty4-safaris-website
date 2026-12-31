@@ -408,7 +408,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
   }, [lightboxIndex, handlePrev, handleNext]);
 
   return (
-    <div className="bg-[#FAF7EE] text-[#151713] min-h-screen">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen">
       {/* 1. Breadcrumbs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-2">
         <nav className="text-xs text-neutral-500 flex items-center gap-1.5 font-medium">

@@ -19,8 +19,10 @@ import {
   X,
   FileCheck,
   Clock,
-  DollarSign
+  DollarSign,
+  Globe
 } from 'lucide-react';
+import { CountryFlag } from './CountryFlag';
 
 interface VisasPageProps {
   onNavigate: (page: PageView, param?: string) => void;
@@ -56,12 +58,12 @@ export const VisasPage: React.FC<VisasPageProps> = ({
       (c) => c.name.toLowerCase() === query.toLowerCase()
     );
     const countryName = matched ? matched.name : query;
-    const flag = matched ? matched.flag : '🌐';
+    const countryCode = matched ? matched.code : '';
     const req = getVisaRequirement(countryName, selectedDestId);
 
     return {
       countryName,
-      flag,
+      countryCode,
       continent: matched?.continent || 'International',
       ...req
     };
@@ -82,7 +84,7 @@ export const VisasPage: React.FC<VisasPageProps> = ({
   };
 
   return (
-    <div className="bg-[#FAF7F2] text-[#151713] min-h-screen">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen">
       {/* 1. Breadcrumbs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-2">
         <nav className="text-xs text-neutral-500 flex items-center gap-1.5 font-medium">
@@ -259,7 +261,7 @@ export const VisasPage: React.FC<VisasPageProps> = ({
                 <option value="">All Countries ({ALL_WORLD_COUNTRIES.length})...</option>
                 {ALL_WORLD_COUNTRIES.map((c) => (
                   <option key={c.name} value={c.name}>
-                    {c.flag} {c.name}
+                    {c.name}
                   </option>
                 ))}
               </select>
@@ -274,13 +276,13 @@ export const VisasPage: React.FC<VisasPageProps> = ({
                 <button
                   key={c.code}
                   onClick={() => setSearchQuery(c.name)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
                     searchQuery.toLowerCase() === c.name.toLowerCase()
                       ? 'bg-[#16422b] text-white font-bold'
                       : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
                   }`}
                 >
-                  <span>{c.flag}</span>
+                  <CountryFlag code={c.code} label={c.name} className="w-4 h-3" />
                   <span>{c.name}</span>
                 </button>
               ))}
@@ -289,11 +291,19 @@ export const VisasPage: React.FC<VisasPageProps> = ({
 
           {/* Visa Result Card */}
           {selectedResult ? (
-            <div className="mt-8 bg-[#FAF7EE] rounded-xl border border-neutral-200 p-6 sm:p-8 space-y-6 animate-fade-in">
+            <div className="mt-8 bg-[#EDF5F0] rounded-xl border border-neutral-200 p-6 sm:p-8 space-y-6 animate-fade-in">
               {/* Header pairing */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200">
                 <div className="flex items-center gap-3.5">
-                  <span className="text-4xl">{selectedResult.flag}</span>
+                  {selectedResult.countryCode ? (
+                    <CountryFlag
+                      code={selectedResult.countryCode}
+                      label={selectedResult.countryName}
+                      className="w-11 h-7"
+                    />
+                  ) : (
+                    <Globe className="w-8 h-8 text-[#16422b] shrink-0" />
+                  )}
                   <div>
                     <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold text-neutral-900">
                       {selectedResult.countryName}
@@ -427,7 +437,7 @@ export const VisasPage: React.FC<VisasPageProps> = ({
 
       {/* 5. "Can't find the information you need?" callout strictly matching screenshot */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 mb-16">
-        <div className="bg-[#FAF7EE] rounded-2xl border border-neutral-200/90 py-12 px-6 sm:px-12 text-center max-w-4xl mx-auto shadow-xs">
+        <div className="bg-[#EDF5F0] rounded-2xl border border-neutral-200/90 py-12 px-6 sm:px-12 text-center max-w-4xl mx-auto shadow-xs">
           <h2 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#151713] mb-4">
             Can't find the information you need?
           </h2>

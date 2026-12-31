@@ -12,7 +12,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({
   onOpenTailorTrip
 }) => {
   return (
-    <section className="py-20 bg-[#FAF7F2] text-[#151713] overflow-hidden">
+    <section className="py-20 bg-[#EDF5F0] text-[#151713] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Visual Showcase (Luxury Lodge & Wilderness) */}
@@ -131,7 +131,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({
                 onClick={onOpenTailorTrip}
                 className="px-5 py-2.5 bg-[#16422b] hover:bg-[#103321] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer"
               >
-                Start Your Tailored Safari
+                Customise Your Safari
               </button>
             </div>
           </div>

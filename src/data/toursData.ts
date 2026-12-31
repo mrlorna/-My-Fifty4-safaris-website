@@ -538,131 +538,6 @@ export const TOURS_DATA: TourPackage[] = [
     departureType: 'Guaranteed Weekly'
   },
   {
-    id: 'zambia-south-luangwa-victoria-falls',
-    title: 'Zambia Wild Luangwa & Victoria Falls',
-    subtitle: '9-Day Walking Safari Pioneer & The Smoke That Thunders',
-    destinations: ['Zambia'],
-    primaryDestination: 'Zambia',
-    durationDays: 9,
-    durationNights: 8,
-    category: 'Wildlife Safaris',
-    travelStyle: 'Adventure and Nature',
-    priceUSD: 6150,
-    priceNote: 'Per person sharing, includes domestic bush flights and Victoria Falls excursions',
-    isVerifiedPrice: true,
-    coverImage: '/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg',
-    galleryImages: [
-      '/src/assets/images/luxury_safari_lodge_view_1792866692401.jpg',
-      '/src/assets/images/queen_elizabeth_savannah_lions_1792866692167.jpg'
-    ],
-    overview:
-      'Immerse yourself in raw, untamed wilderness where the African walking safari was born. Walk among elephants and wild dogs in South Luangwa before flying to Livingstone to witness the sheer power of Victoria Falls (Mosi-oa-Tunya).',
-    highlights: [
-      'World-famous guided walking safaris with legendary Zambian professional guides',
-      'High leopard population density with thrilling nocturnal spotlight safaris',
-      'Helicopter flight over Victoria Falls ("Flight of Angels")',
-      'Sunset luxury boat cruise along the Zambezi River with open bar',
-      'Authentic luxury bush camps immersed in wild riverbank ecosystems'
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: 'Lusaka to South Luangwa National Park',
-        location: 'South Luangwa, Zambia',
-        description: 'Flight from Lusaka to Mfuwe Airport. Welcome to South Luangwa and evening game drive.',
-        accommodation: 'Chinzombo / Time + Tide Mchenja',
-        mealPlan: 'Dinner',
-        highlights: ['Bush flight into the Luangwa valley', 'Night predator safari']
-      },
-      {
-        day: 2,
-        title: 'Pioneering Walking Safari in South Luangwa',
-        location: 'South Luangwa, Zambia',
-        description: 'Step into the wilderness on foot with armed wildlife scout and senior guide, learning bush lore and tracking animal footprints.',
-        accommodation: 'Time + Tide Mchenja',
-        mealPlan: 'Full Board',
-        highlights: ['Guided walking safari', 'Hippo pods in oxbow lagoons']
-      },
-      {
-        day: 3,
-        title: 'Deep Luangwa Wildlife & Leopard Tracking',
-        location: 'South Luangwa, Zambia',
-        description: 'Open 4x4 drives tracking leopards, Thornicroft’s giraffes, and wild dog packs.',
-        accommodation: 'Time + Tide Mchenja',
-        mealPlan: 'Full Board',
-        highlights: ['Leopard sightings after dusk', 'Endemic Thornicroft giraffe']
-      },
-      {
-        day: 4,
-        title: 'Remote Bush Camp Wilderness Experience',
-        location: 'South Luangwa, Zambia',
-        description: 'Transfer to a seasonal fly-camp in the deep wilderness. Dine under the African stars with a crackling campfire.',
-        accommodation: 'Time + Tide Kakuli',
-        mealPlan: 'Full Board',
-        highlights: ['Candlelight bush dinner', 'Stargazing in pristine skies']
-      },
-      {
-        day: 5,
-        title: 'Flight to Livingstone & Victoria Falls',
-        location: 'Livingstone, Zambia',
-        description: 'Bush flight to Livingstone. Check in to luxury lodge perched on the Zambezi River above the falls.',
-        accommodation: 'Royal Chundu / Tongabezi Lodge',
-        mealPlan: 'Full Board',
-        highlights: ['Zambezi River private deck', 'Sundowner cruise']
-      },
-      {
-        day: 6,
-        title: 'Victoria Falls Guided Walking Tour',
-        location: 'Mosi-oa-Tunya National Park',
-        description: 'Walk the rainforest trails along the abyss of Victoria Falls, engulfed in rainbow mists.',
-        accommodation: 'Royal Chundu / Tongabezi Lodge',
-        mealPlan: 'Full Board',
-        highlights: ['Victoria Falls rainforest spray', 'Knife-edge bridge walk']
-      },
-      {
-        day: 7,
-        title: 'Flight of Angels Helicopter & Devil’s Pool Swim',
-        location: 'Livingstone, Zambia',
-        description: 'Scenic helicopter flight over the gorge, followed by seasonal swim in Devil’s Pool on the precipice of the waterfall.',
-        accommodation: 'Royal Chundu',
-        mealPlan: 'Full Board',
-        highlights: ['Helicopter flight over Victoria Falls', 'Devil’s Pool natural infinity swim']
-      },
-      {
-        day: 8,
-        title: 'Livingstone Rhino Walk & Zambezi Sunset',
-        location: 'Mosi-oa-Tunya National Park',
-        description: 'Tracking white rhinos on foot followed by a luxury sunset cruise on the upper Zambezi.',
-        accommodation: 'Royal Chundu',
-        mealPlan: 'Full Board',
-        highlights: ['Rhino tracking on foot', 'Farewell riverside banquet']
-      },
-      {
-        day: 9,
-        title: 'Departure via Livingstone Airport',
-        location: 'Livingstone, Zambia',
-        description: 'Private airport transfer to Livingstone (LVI) for your onward flight.',
-        accommodation: 'Departure day',
-        mealPlan: 'Breakfast included',
-        highlights: ['Final Zambezi sunrise', 'Airport transfer']
-      }
-    ],
-    inclusions: [
-      'Internal domestic flights in Zambia',
-      'All South Luangwa park entry and conservation fees',
-      'Guided walking safaris and game drives',
-      'Victoria Falls park fees & Zambezi sunset river cruise',
-      'Helicopter flight of angels over Victoria Falls'
-    ],
-    exclusions: ['International flights', 'Zambia entry visa', 'Personal gratuities'],
-    accommodations: [
-      { name: 'Royal Chundu', tier: 'Relais & Châteaux Luxury', location: 'Zambezi River', note: 'Zambia’s only Relais & Châteaux property on private river frontage.' }
-    ],
-    physicalDemand: 'Moderate',
-    bestMonths: ['May', 'June', 'July', 'August', 'September', 'October'],
-    departureType: 'Private Customized'
-  },
-  {
     id: 'uganda-gorillas-zanzibar-coast',
     title: 'Uganda Gorillas & Zanzibar Turquoise Coast',
     subtitle: '11-Day Bush and Beach: Primate Rainforest & Indian Ocean Luxury',
@@ -867,6 +742,244 @@ export const TOURS_DATA: TourPackage[] = [
     ],
     physicalDemand: 'Moderate',
     bestMonths: ['July', 'August', 'September', 'October', 'December', 'January', 'February'],
+    departureType: 'Private Customized'
+  },
+  {
+    id: 'nepal-khopra-dada-trek',
+    title: 'Khopra Dada Trek & Himalayan Ridges',
+    subtitle: '9-Day Annapurna Foothills Hike, Kathmandu & Pokhara Adventure',
+    destinations: ['Nepal'],
+    primaryDestination: 'Nepal',
+    durationDays: 9,
+    durationNights: 8,
+    category: 'Hiking & Cultural Immersion',
+    travelStyle: 'Adventure & Community Travel',
+    priceUSD: 1480,
+    priceNote: 'Per person sharing, includes trekking permits, local guide, mountain teahouses & 4x4 transfers',
+    isVerifiedPrice: true,
+    coverImage: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.49__2__fbc6640b.jpeg',
+    galleryImages: [
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.52__1__b25b97ac.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.49__2__fbc6640b.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.52_c504ba08.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.49__3__9101f02d.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.51_ba5cb14b.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.49__1__b43ded0d.jpeg'
+    ],
+    overview:
+      'Leave crowded trails behind on Nepal’s breathtaking Khopra Dada Ridge trek in the Myagdi district. Start in sacred Kathmandu, travel scenic mountain valleys by rugged 4x4 jeep, share warm cups of coffee above swirling clouds facing the Annapurna peaks, hike past prayer flags with fellow travelers, and stand proudly beside the Khopra Dada 3,660m summit sign.',
+    highlights: [
+      'Reach the iconic Khopra Dada ridge viewpoint at 3,660 meters in Myagdi',
+      'Wake up above a sea of clouds with golden sunrise views over the Himalayas',
+      'Scenic mountain 4x4 overland journey through hillside villages & river gorges',
+      'Visit Pokhara’s towering hilltop Shiva statue at Pumdikot',
+      'Meet local Nepali hosts and fellow hikers along peaceful ridge trails'
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrival in Kathmandu & Welcome Evening',
+        location: 'Kathmandu, Nepal',
+        description:
+          'Arrive at Tribhuvan International Airport, transfer to your boutique hotel in Kathmandu, meet your local mountain guide, and gather for a warm Nepali welcome dinner with traditional dishes and trail briefing.',
+        accommodation: 'Boutique Heritage Hotel, Kathmandu',
+        mealPlan: 'Dinner included',
+        highlights: ['Airport meet & greet', 'Welcome dinner', 'Trek briefing']
+      },
+      {
+        day: 2,
+        title: 'Kathmandu Sacred Temples & Cultural Walk',
+        location: 'Kathmandu Valley',
+        description:
+          'Explore Kathmandu’s living spiritual heritage—stroll temple courtyards, learn from local elders and saffron-robed Sadhus, and discover vibrant markets full of prayer beads, woven shawls, and street snacks.',
+        accommodation: 'Boutique Heritage Hotel, Kathmandu',
+        mealPlan: 'Breakfast & Lunch',
+        highlights: ['Temple courtyards & Sadhus', 'Historic Kathmandu alleys', 'Local artisan markets']
+      },
+      {
+        day: 3,
+        title: 'Scenic Transfer to Pokhara & Pumdikot Shiva Statue',
+        location: 'Pokhara, Nepal',
+        description:
+          'Travel west to lakeside Pokhara, gateway to the Annapurnas. In the afternoon, climb up to the dramatic Pumdikot hilltop to visit the towering Shiva statue overlooking the valley and surrounding mountain peaks.',
+        accommodation: 'Lakeside Lodge, Pokhara',
+        mealPlan: 'Breakfast',
+        highlights: ['Pokhara mountain gateway', 'Pumdikot Mahadev Shiva statue', 'Evening lakeside stroll']
+      },
+      {
+        day: 4,
+        title: 'Mountain 4x4 Jeep Drive to the Trailhead',
+        location: 'Myagdi Foothills',
+        description:
+          'Swap city roads for an exhilarating mountain 4x4 jeep climb winding along terraced hills, waterfall cliffs, and welcoming rural villages. Arrive at the trailhead village for your first peaceful mountain evening.',
+        accommodation: 'Community Mountain Teahouse',
+        mealPlan: 'Full Board',
+        highlights: ['Off-road 4x4 mountain drive', 'Terraced valley viewpoints', 'Village hospitality']
+      },
+      {
+        day: 5,
+        title: 'Rhododendron Forest Hike to Ridge Camp',
+        location: 'Annapurna Conservation Area',
+        description:
+          'Set out on foot through mossy rhododendron forests and quiet stone steps, trading stories with local porters and fellow hikers along the way. Arrive at a hilltop ridge surrounded by prayer flags.',
+        accommodation: 'Ridge Community Teahouse',
+        mealPlan: 'Full Board',
+        highlights: ['Cloud forest trekking', 'Prayer-flag ridge viewpoints', 'Warm teahouse evening']
+      },
+      {
+        day: 6,
+        title: 'Summit Push to Khopra Dada (3,660 m)',
+        location: 'Khopra Dada, Myagdi',
+        description:
+          'Climb to the iconic Khopra Dada viewpoint at 3,660 meters! Celebrate beside the summit sign as snow-capped Himalayan giants rise above drifting clouds, and soak in quiet sunrise coffee overlooking the peaks.',
+        accommodation: 'Khopra Community Lodge',
+        mealPlan: 'Full Board',
+        highlights: ['Khopra Dada 3,660m sign photo', 'Panoramic Himalayan ridge', 'Coffee above the clouds']
+      },
+      {
+        day: 7,
+        title: 'Cloud-Line Sunrise & Descent Through Mountain Villages',
+        location: 'Myagdi Valley',
+        description:
+          'Watch the golden sun lift above the sea of clouds from the ridge railing before beginning a gentle scenic descent through alpine pastures and hillside communities decorated with prayer flags.',
+        accommodation: 'Village Homestay / Teahouse',
+        mealPlan: 'Full Board',
+        highlights: ['Golden sunrise above clouds', 'Community trail descent', 'Local tea stops']
+      },
+      {
+        day: 8,
+        title: 'Return to Pokhara & Farewell Cultural Night',
+        location: 'Pokhara / Kathmandu',
+        description:
+          'Descend to Pokhara for a restful afternoon and celebration dinner. Share photos, traditional music, and heartfelt cultural exchange with Nepali friends and guides.',
+        accommodation: 'Lakeside Lodge / Kathmandu Hotel',
+        mealPlan: 'Breakfast & Farewell Dinner',
+        highlights: ['Celebration evening', 'Traditional music & stories', 'Group photo memories']
+      },
+      {
+        day: 9,
+        title: 'Departure from Kathmandu',
+        location: 'Kathmandu, Nepal',
+        description:
+          'Enjoy a relaxed morning breakfast and last-minute souvenir shopping in Thamel before your private transfer to Tribhuvan International Airport.',
+        accommodation: 'Departure day',
+        mealPlan: 'Breakfast',
+        highlights: ['Morning coffee & shopping', 'Airport transfer']
+      }
+    ],
+    inclusions: [
+      'Annapurna Conservation Area (ACAP) & TIMS trekking permits',
+      'Licensed English-speaking Nepali trekking guide & support team',
+      '8 nights boutique hotels, mountain teahouses & community lodges',
+      'Private airport transfers, Kathmandu sightseeing & mountain 4x4 jeep',
+      'All meals on trek plus welcome & farewell cultural dinners'
+    ],
+    exclusions: ['International flights', 'Nepal visa on arrival ($30–$50)', 'Travel insurance & personal trekking gear', 'Tips & drinks'],
+    accommodations: [
+      { name: 'Kathmandu Heritage Hotel', tier: 'Mid-Range', location: 'Kathmandu', note: 'Warm courtyard stay close to temples and cafes.' },
+      { name: 'Khopra Community Lodge', tier: 'Mountain Teahouse', location: 'Khopra Dada (3,660m)', note: 'Community-run ridge lodge with unbeatable mountain views.' }
+    ],
+    physicalDemand: 'Moderate',
+    bestMonths: ['March', 'April', 'May', 'October', 'November', 'December'],
+    departureType: 'Private Customized'
+  },
+  {
+    id: 'nepal-kathmandu-cultural-exchange',
+    title: 'Kathmandu Cultural Exchange & Temples',
+    subtitle: '6-Day Heritage Immersion, Pokhara Hilltops & Community Connection',
+    destinations: ['Nepal'],
+    primaryDestination: 'Nepal',
+    durationDays: 6,
+    durationNights: 5,
+    category: 'Cultural Immersion & Heritage',
+    travelStyle: 'Community & Cultural Travel',
+    priceUSD: 980,
+    priceNote: 'Per person sharing, includes local host guide, cultural exchange night, temples & Pokhara excursion',
+    isVerifiedPrice: true,
+    coverImage: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.47__2__efaf4915.jpeg',
+    galleryImages: [
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.47__2__efaf4915.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.51__3__db6242ed.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.51__1__cab572da.jpeg',
+      '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.51__2__004f2338.jpeg'
+    ],
+    overview:
+      'Designed for curious travelers who come for the mountains and stay for the people. Spend six meaningful days in Kathmandu and Pokhara—sharing evening celebrations in traditional Nepali dress, learning timeless traditions beside Hindu Sadhus, visiting Pumdikot’s grand Shiva statue, and watching golden sunrise spill over quiet hilltop clouds.',
+    highlights: [
+      'Authentic cultural exchange evening with young Nepali hosts in traditional attire',
+      'Guided visit to Kathmandu temple courtyards & conversations with Sadhus',
+      'Hilltop excursion to the monumental Shiva statue at Pumdikot, Pokhara',
+      'Sunrise viewpoint overlooking golden clouds & misty valleys'
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrival in Kathmandu & Market Stroll',
+        location: 'Kathmandu, Nepal',
+        description: 'Warm welcome at the airport, check-in, and an evening walk through glowing temple lanes and local tea shops.',
+        accommodation: 'Heritage Boutique Hotel',
+        mealPlan: 'Dinner',
+        highlights: ['Airport transfer', 'Evening lane walk']
+      },
+      {
+        day: 2,
+        title: 'Kathmandu Spiritual Heritage & Sadhus',
+        location: 'Kathmandu Valley',
+        description: 'Spend the day visiting historic shrines and temple courtyards, meeting respected Sadhus and hearing stories of Nepal’s living faith.',
+        accommodation: 'Heritage Boutique Hotel',
+        mealPlan: 'Breakfast & Lunch',
+        highlights: ['Sacred temple visit', 'Meeting Hindu Sadhus']
+      },
+      {
+        day: 3,
+        title: 'Community Cultural Exchange Night',
+        location: 'Kathmandu, Nepal',
+        description: 'Join local Nepali youth and families for an unforgettable cultural exchange—dress in traditional colors, taste homemade meals, share stories from home, and dance beneath festival lights.',
+        accommodation: 'Heritage Boutique Hotel',
+        mealPlan: 'Breakfast & Cultural Dinner',
+        highlights: ['Traditional dress exchange', 'Live music & local dinner']
+      },
+      {
+        day: 4,
+        title: 'Pokhara Valley & Pumdikot Shiva Statue',
+        location: 'Pokhara, Nepal',
+        description: 'Journey to scenic Pokhara and ascend to the towering Shiva statue at Pumdikot for sweeping Himalayan and valley panoramas.',
+        accommodation: 'Pokhara Lakeside Lodge',
+        mealPlan: 'Breakfast',
+        highlights: ['Pumdikot Shiva statue', 'Pokhara valley views']
+      },
+      {
+        day: 5,
+        title: 'Sunrise Above the Clouds & Return to Kathmandu',
+        location: 'Pokhara to Kathmandu',
+        description: 'Wake early for a quiet golden sunrise overlooking a blanket of valley clouds before heading back to Kathmandu for a relaxed farewell evening.',
+        accommodation: 'Heritage Boutique Hotel',
+        mealPlan: 'Breakfast & Farewell Dinner',
+        highlights: ['Golden sunrise silhouette viewpoint', 'Farewell dinner']
+      },
+      {
+        day: 6,
+        title: 'Departure from Kathmandu',
+        location: 'Kathmandu, Nepal',
+        description: 'Morning coffee, souvenir shopping, and private airport drop-off.',
+        accommodation: 'Departure day',
+        mealPlan: 'Breakfast',
+        highlights: ['Airport transfer']
+      }
+    ],
+    inclusions: [
+      '5 nights boutique accommodation in Kathmandu & Pokhara',
+      'Local cultural host guide & private ground transport',
+      'Cultural exchange dinner evening & temple entry fees',
+      'Sunrise viewpoint excursion & airport transfers'
+    ],
+    exclusions: ['International airfare', 'Nepal entry visa', 'Meals not listed & personal expenses'],
+    accommodations: [
+      { name: 'Kathmandu Heritage Hotel', tier: 'Mid-Range', location: 'Kathmandu', note: 'Central location near historic squares.' },
+      { name: 'Pokhara Lakeside Lodge', tier: 'Mid-Range', location: 'Pokhara', note: 'Calm setting near mountain viewpoints.' }
+    ],
+    physicalDemand: 'Easy',
+    bestMonths: ['January', 'February', 'March', 'April', 'October', 'November', 'December'],
     departureType: 'Private Customized'
   }
 ];

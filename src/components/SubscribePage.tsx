@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, CheckCircle2, Sparkles, ShieldCheck, ArrowRight, HeartHandshake, Phone, ArrowLeft } from 'lucide-react';
+import { Mail, CheckCircle2, ShieldCheck, ArrowRight, HeartHandshake, Phone, ArrowLeft } from 'lucide-react';
 import { PageView } from '../types';
+
+import { submitSubscriptionToBackend } from '../services/enquiryStorage';
 
 interface SubscribePageProps {
   onNavigate: (page: PageView) => void;
@@ -27,14 +29,21 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+    await submitSubscriptionToBackend({
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      interests,
+      timeline
+    });
     setSubmitted(true);
   };
 
   return (
-    <div className="bg-[#FAF7EE] text-[#151713] min-h-screen py-12 sm:py-20">
+    <div className="bg-[#EDF5F0] text-[#151713] min-h-screen py-12 sm:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Back Link */}
         <button
@@ -89,7 +98,7 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
             {/* Header Banner */}
             <div className="bg-[#16422b] text-white p-8 sm:p-12 relative overflow-hidden">
               <div className="relative z-10 max-w-2xl">
-                <span className="text-xs font-extrabold uppercase tracking-widest text-[#FAF7EE] bg-white/10 px-3 py-1 rounded inline-block mb-3">
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#EDF5F0] bg-white/10 px-3 py-1 rounded inline-block mb-3">
                   VIP Wildlife Dispatch & Mailing List
                 </span>
                 <h1 className="font-serif-luxury text-3xl sm:text-5xl font-bold tracking-tight text-white mb-3 leading-tight">
@@ -174,7 +183,7 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                       key={interest}
                       className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors text-xs font-medium ${
                         interests.includes(interest)
-                          ? 'border-[#16422b] bg-[#FAF7EE] text-[#16422b]'
+                          ? 'border-[#16422b] bg-[#EDF5F0] text-[#16422b]'
                           : 'border-neutral-200 hover:border-neutral-300 text-neutral-700'
                       }`}
                     >
@@ -215,7 +224,7 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                   <span>Strict zero-spam policy</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#16422b] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#16422b] shrink-0" />
                   <span>Exclusive member permit discounts</span>
                 </div>
                 <div className="flex items-center gap-2">

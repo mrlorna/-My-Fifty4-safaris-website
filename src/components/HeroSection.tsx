@@ -5,8 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
-  Phone,
-  Sparkles
+  Phone
 } from 'lucide-react';
 import { PageView } from '../types';
 
@@ -30,6 +29,7 @@ interface HeroSlide {
   pillSubtext: string;
   caption: string;
   destinationKey: string;
+  objectPosition?: string;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -38,10 +38,10 @@ const HERO_SLIDES: HeroSlide[] = [
     badgeTop: 'Authentic',
     badgeAmount: 'Safaris',
     badgeBottom: '100% Native Guides',
-    badgeBg: 'bg-[#FAF7EE]',
+    badgeBg: 'bg-[#EDF5F0]',
     badgeText: 'text-[#16422b]',
     badgeBorder: 'border-[#16422b]',
-    ringBorder: 'border-[#FAF7EE]/70',
+    ringBorder: 'border-[#EDF5F0]/70',
     title: 'Uganda Gorillas & Misty Highlands',
     pillHighlight: 'Gorilla Trekking In Bwindi',
     pillSubtext: 'Direct Permit Booking',
@@ -49,14 +49,14 @@ const HERO_SLIDES: HeroSlide[] = [
     destinationKey: 'Uganda'
   },
   {
-    image: '/src/assets/images/serengeti_great_migration_1792866692098.jpg',
+    image: '/assets/aistudio/819ff42a740be3bda2456d08efd10d64_485a3216.jpg',
     badgeTop: 'Endless',
     badgeAmount: 'Plains',
     badgeBottom: 'Great Migration',
     badgeBg: 'bg-[#16422b]',
-    badgeText: 'text-[#FAF7EE]',
-    badgeBorder: 'border-[#FAF7EE]',
-    ringBorder: 'border-[#FAF7EE]/60',
+    badgeText: 'text-[#EDF5F0]',
+    badgeBorder: 'border-[#EDF5F0]',
+    ringBorder: 'border-[#EDF5F0]/60',
     title: 'Serengeti & Masai Mara Horizons',
     pillHighlight: 'Witness The Great Migration Live',
     pillSubtext: 'Front-Row Tented Camps',
@@ -68,10 +68,10 @@ const HERO_SLIDES: HeroSlide[] = [
     badgeTop: 'Custom',
     badgeAmount: '4x4',
     badgeBottom: 'Private Expeditions',
-    badgeBg: 'bg-[#FAF7EE]',
+    badgeBg: 'bg-[#EDF5F0]',
     badgeText: 'text-[#16422b]',
     badgeBorder: 'border-[#16422b]',
-    ringBorder: 'border-[#FAF7EE]/70',
+    ringBorder: 'border-[#EDF5F0]/70',
     title: 'Queen Elizabeth & Kazinga Channel',
     pillHighlight: 'Wild Elephant Herds & Boat Cruises',
     pillSubtext: 'Pop-Up Roof Cruisers',
@@ -85,13 +85,29 @@ const HERO_SLIDES: HeroSlide[] = [
     badgeBottom: 'Primates & Peaks',
     badgeBg: 'bg-[#0f2e1e]',
     badgeText: 'text-white',
-    badgeBorder: 'border-[#FAF7EE]',
-    ringBorder: 'border-[#FAF7EE]/60',
+    badgeBorder: 'border-[#EDF5F0]',
+    ringBorder: 'border-[#EDF5F0]/60',
     title: 'Rwanda Volcanoes & Nyungwe Forests',
     pillHighlight: 'Golden Monkeys & Canopy Walks',
     pillSubtext: 'Boutique Eco-Lodges',
     caption: 'Walk suspended above emerald rainforest canopies and track golden monkeys along dramatic volcanic slopes.',
     destinationKey: 'Rwanda'
+  },
+  {
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_16.24.52__1__b25b97ac.jpeg',
+    badgeTop: 'Himalayan',
+    badgeAmount: 'Nepal',
+    badgeBottom: 'Culture & Treks',
+    badgeBg: 'bg-[#EDF5F0]',
+    badgeText: 'text-[#16422b]',
+    badgeBorder: 'border-[#16422b]',
+    ringBorder: 'border-[#EDF5F0]/70',
+    title: 'Nepal Himalayas & Cultural Exchange',
+    pillHighlight: 'Kathmandu & Khopra Dada Trek',
+    pillSubtext: '3,660m Above The Clouds',
+    caption: 'Journey from sacred temples in Kathmandu and heartfelt cultural exchange to misty Himalayan ridge hikes at Khopra Dada.',
+    destinationKey: 'Nepal',
+    objectPosition: 'object-[center_28%]'
   }
 ];
 
@@ -147,7 +163,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <img
               src={slide.image}
               alt={slide.title}
-              className="w-full h-full object-cover object-center filter brightness-108 contrast-105 saturate-125"
+              className={`w-full h-full object-cover ${slide.objectPosition || 'object-center'}`}
             />
           </div>
         ))}
@@ -209,7 +225,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="group bg-[#16422b] hover:bg-[#103321] text-white px-7 sm:px-10 py-3 sm:py-3.5 rounded-full shadow-2xl flex flex-col sm:flex-row items-center justify-center gap-2 mb-3 transition-all transform hover:scale-102 cursor-pointer border border-white/25"
           >
             <span className="text-xs sm:text-sm font-semibold tracking-wide text-neutral-100 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#FAF7EE]" />
               <span>{activeSlide.pillHighlight}</span>
             </span>
             <span className="hidden sm:inline text-white/40">|</span>
@@ -226,7 +241,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* 5. Book Now Button (Warm Luxury Cream) */}
           <button
             onClick={() => onOpenTailorTrip(activeSlide.title)}
-            className="px-8 sm:px-10 py-3 bg-[#FAF7EE] hover:bg-white text-[#16422b] border border-white/40 text-xs font-extrabold uppercase tracking-widest rounded shadow-xl transition-all active:scale-95 cursor-pointer mb-8"
+            className="px-8 sm:px-10 py-3 bg-[#EDF5F0] hover:bg-white text-[#16422b] border border-white/40 text-xs font-extrabold uppercase tracking-widest rounded shadow-xl transition-all active:scale-95 cursor-pointer mb-8"
           >
             Book Now
           </button>
@@ -280,7 +295,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <option value="Tanzania">Tanzania (Serengeti & Crater)</option>
                   <option value="Rwanda">Rwanda (Volcanoes Primates)</option>
                   <option value="Zanzibar">Zanzibar & Coast</option>
-                  <option value="Zambia">Zambia & Victoria Falls</option>
+                  <option value="Nepal">Nepal (Kathmandu & Khopra Dada)</option>
                 </select>
                 <ChevronDown className="w-3.5 h-3.5 text-neutral-400 ml-1 shrink-0 pointer-events-none" />
               </div>
@@ -353,7 +368,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <button
               onClick={() => onOpenTailorTrip()}
-              className="px-6 py-2.5 bg-[#FAF7EE] hover:bg-white text-[#16422b] border border-white/40 text-xs font-bold uppercase tracking-wider rounded transition-colors cursor-pointer shadow-sm active:scale-95"
+              className="px-6 py-2.5 bg-[#EDF5F0] hover:bg-white text-[#16422b] border border-white/40 text-xs font-bold uppercase tracking-wider rounded transition-colors cursor-pointer shadow-sm active:scale-95"
             >
               Send An Inquiry
             </button>
